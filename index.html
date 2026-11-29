@@ -71,7 +71,7 @@
 
     /* ================= 1. شاشة تسجيل الدخول ================= */
     #loginOverlay { position:fixed; inset:0; background:linear-gradient(160deg,#F8FAFC 0%,#E2E8F0 100%); z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:22px; }
-    .login-glass-box { width:100%; max-width:370px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:26px; padding:32px 24px 26px; text-align:center; box-shadow:0 20px 50px rgba(15,23,42,0.1); color:#0F172A; }
+    .login-glass-box { width:100%; max-width:390px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:26px; padding:32px 24px 26px; text-align:center; box-shadow:0 20px 50px rgba(15,23,42,0.1); color:#0F172A; }
     .fp-ring { width:62px; height:62px; border-radius:50%; margin:0 auto 12px; background:#E6F4F1; border:1.5px solid #0D9488; display:flex; align-items:center; justify-content:center; color:#0D9488; }
     .brand-ar-wide { font-size:2rem; font-weight:900; color:#0B1957; line-height:1.1; }
     .brand-en-sub { font-size:0.72rem; font-weight:800; letter-spacing:4px; color:#475569; margin-top:2px; margin-bottom:20px; }
@@ -93,7 +93,9 @@
     .center-brand-stack .ar { font-size:1.68rem; font-weight:900; color:#0B1957; line-height:1.05; }
     .center-brand-stack .en { font-size:0.62rem; font-weight:800; color:#475569; letter-spacing:3.8px; margin-top:1px; }
 
-    /* الترحيب بخط Lalezar في الصفحات الهادئة فقط */
+    .net-status-pill { font-size:0.66rem; font-weight:800; padding:3px 9px; border-radius:20px; background:#ECFDF5; color:#059669; border:1px solid #A7F3D0; display:inline-flex; align-items:center; gap:4px; }
+    .net-status-pill.offline { background:#FFFBEB; color:#D97706; border-color:#FDE68A; }
+
     .greeting-display-bar {
       display:none;
       text-align:right;
@@ -118,12 +120,14 @@
     .pills-bar::-webkit-scrollbar { display:none; }
     .pill-tab { flex:0 0 auto; min-height:46px; padding:8px 14px; border-radius:14px; background:var(--card); border:1.5px solid var(--border); color:var(--text); font-size:0.78rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 2px 6px rgba(15,23,42,0.04); transition:all 0.15s; }
     .pill-tab.active { background:var(--primary); color:var(--btn-txt); border-color:var(--primary); box-shadow:0 4px 12px var(--glow); }
+    .pill-badge { background:rgba(239,68,68,0.15); color:#DC2626; font-size:0.68rem; font-weight:900; padding:1px 6px; border-radius:10px; }
+    .pill-tab.active .pill-badge { background:rgba(255,255,255,0.25); color:#FFFFFF; }
 
     .bento-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:14px; margin:8px 12px; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
-    .bento-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .bento-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }
     .bento-head h3 { font-size:0.9rem; font-weight:900; color:var(--text); }
 
-    /* ================= 3. بطاقات المخزون مع QR حر بدون مربع محشور ================= */
+    /* ================= 3. بطاقات المخزون ================= */
     .inv-stack { display:flex; flex-direction:column; gap:10px; padding:4px 12px 18px; }
     .inv-bento { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:11px; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
     .inv-qr-free { width:56px; height:56px; display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer; background:transparent; border:none; padding:0; }
@@ -141,12 +145,20 @@
     .btn-add-p { background:var(--primary); color:var(--btn-txt); border:none; padding:6px 10px; border-radius:9px; font-size:0.73rem; font-weight:900; cursor:pointer; }
     .btn-sub { background:var(--card-alt); color:var(--text); border:1px solid var(--border); padding:6px 8px; border-radius:9px; font-size:0.75rem; font-weight:800; cursor:pointer; }
 
+    /* أزرار حالة نواقص الأدوية الثلاثة */
+    .med-status-group { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+    .ms-btn { padding:5px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:0.71rem; font-weight:800; cursor:pointer; transition:0.15s; }
+    .ms-btn.active-wait { background:#FFFBEB; color:#B45309; border-color:#F59E0B; }
+    .ms-btn.active-ordered { background:#EFF6FF; color:#1D4ED8; border-color:#3B82F6; }
+    .ms-btn.arrive-btn { background:#ECFDF5; color:#047857; border-color:#10B981; }
+    .ms-btn.arrive-btn:hover { background:#10B981; color:#FFFFFF; }
+
     .sub-search-dropdown { max-height:260px; overflow-y:auto; border:1.5px solid var(--primary); border-radius:12px; margin-top:5px; margin-bottom:8px; display:none; background:var(--card-solid); box-shadow:0 10px 25px rgba(0,0,0,0.18); }
     .sub-search-header { position:sticky; top:0; background:var(--card-alt); padding:6px 12px; font-size:0.71rem; font-weight:900; color:var(--primary); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; z-index:5; }
     .sub-search-row { padding:9px 12px; border-bottom:1px solid var(--border); cursor:pointer; font-size:0.79rem; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .sub-search-row:hover, .sub-search-row:active { background:var(--light); }
 
-    /* ================= 4. عرض السعر (حاسبة الأسعار الكلاسيكية) ================= */
+    /* ================= 4. عرض السعر ================= */
     .gold-banner { margin:10px 12px; background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%); color:#0B1957; border:1.5px solid #FDE047; border-radius:20px; padding:18px 16px; text-align:center; box-shadow:0 6px 18px rgba(245,158,11,0.12); }
     .gold-banner .val { font-size:2rem; font-weight:900; margin:2px 0; color:#0F172A; }
     .calc-row { background:var(--card-alt); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -160,7 +172,7 @@
     /* ================= 5. مربعات طباعة الباركود ================= */
     .bo-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px; }
     .bo-card { background:var(--card-alt); border:1.5px solid var(--border); border-radius:18px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
-    .bo-card.printed { opacity:0.48; border-style:dashed; }
+    .bo-card.printed { opacity:0.65; border-style:dashed; }
     .bo-num { font-size:1.75rem; font-weight:900; text-align:center; padding:10px 6px; border-radius:14px; background:var(--light); color:var(--primary); border:1.5px solid var(--primary); }
     .bo-card:nth-child(even) .bo-num { background:rgba(245,158,11,0.15); color:#D97706; border-color:rgba(245,158,11,0.45); }
     .bo-pill { font-size:0.68rem; font-weight:800; padding:4px 8px; border-radius:8px; text-align:center; cursor:pointer; background:rgba(14,165,233,0.14); color:#0284C7; border:1px solid rgba(14,165,233,0.35); }
@@ -208,13 +220,74 @@
 
     /* النوافذ المنبثقة */
     #previewModal, #scannerModal, #addCustomProductModal, #qrZoomModal, #alertsModal { position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px; }
-    .modal-box { background:var(--card-solid); color:var(--text); width:100%; max-width:460px; max-height:88vh; border-radius:22px; border:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
+    .modal-box { background:var(--card-solid); color:var(--text); width:100%; max-width:480px; max-height:88vh; border-radius:22px; border:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
     .modal-head { background:var(--card-alt); padding:13px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
     .modal-body { padding:14px; overflow-y:auto; flex:1; }
     .laser-line { position:absolute; left:8%; right:8%; top:50%; height:2.5px; background:#10B981; box-shadow:0 0 12px #10B981,0 0 24px #10B981; z-index:20; pointer-events:none; animation:sweep 1.7s infinite ease-in-out; }
     @keyframes sweep { 0%,100%{transform:translateY(-45px);} 50%{transform:translateY(45px);} }
     .toast { position:fixed; top:72px; left:50%; transform:translateX(-50%); background:#0F172A; color:#FFFFFF; border:1.5px solid #0D9488; padding:10px 18px; border-radius:16px; font-size:0.8rem; font-weight:800; z-index:100000; opacity:0; pointer-events:none; transition:0.25s; white-space:nowrap; }
     .toast.show { opacity:1; }
+
+    /* ================= 7. تخطيط الكمبيوتر والشاشات الكبيرة (ملء الشاشة) ================= */
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 100%;
+        box-shadow: none;
+        padding-bottom: 92px;
+      }
+      .top-white-nav,
+      .header-search-wrap,
+      .pills-bar,
+      .greeting-display-bar {
+        max-width: 1380px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+      .pills-bar {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      #view_inventory,
+      #view_medShortages,
+      #view_pricing,
+      #view_expiry,
+      #view_barcodeOrder,
+      #view_shortages,
+      #view_statements,
+      #view_reports,
+      #view_masterData,
+      #view_settings {
+        max-width: 1380px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 4px 16px;
+      }
+      .inv-stack {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 12px;
+      }
+      .bo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      }
+      .rep-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      .brands-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      .theme-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      nav.bottom-dock {
+        max-width: 100%;
+        padding: 8px 24px 12px;
+      }
+      #previewModal .modal-box {
+        max-width: 820px;
+      }
+    }
   </style>
 </head>
 <body data-theme="clinical-daylight">
@@ -269,13 +342,16 @@
           <div class="en">O CARE</div>
         </div>
 
-        <button class="nav-circle-icon" onclick="openAlertsModal()" title="التنبيهات">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span class="notif-dot" id="notifBadge">0</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="netStatusBadge" class="net-status-pill" title="حالة الاتصال والمزامنة">🟢 متصل</span>
+          <button class="nav-circle-icon" onclick="openAlertsModal()" title="التنبيهات">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-dot" id="notifBadge">0</span>
+          </button>
+        </div>
       </div>
 
       <!-- الترحيب بخط Lalezar في الصفحات الهادئة فقط -->
@@ -292,24 +368,56 @@
       </div>
     </header>
 
-    <!-- مربعات الصفحات المكبرة -->
+    <!-- مربعات الصفحات -->
     <div class="pills-bar">
       <button class="pill-tab active" id="tabBtn_inventory" onclick="switchTab('inventory')">📦 المخزون والبحث</button>
+      <button class="pill-tab" id="tabBtn_medShortages" onclick="switchTab('medShortages')">💊 نواقص الأدوية <span class="pill-badge" id="medShortCountPill" style="display:none;">0</span></button>
       <button class="pill-tab" id="tabBtn_pricing" onclick="switchTab('pricing')">💰 عرض السعر</button>
       <button class="pill-tab" id="tabBtn_expiry" onclick="switchTab('expiry')">📅 تواريخ الصلاحية</button>
       <button class="pill-tab" id="tabBtn_barcodeOrder" onclick="switchTab('barcodeOrder')">🏷️ طباعة الباركود</button>
-      <button class="pill-tab" id="tabBtn_shortages" onclick="switchTab('shortages')">🏥 النواقص والفروع</button>
+      <button class="pill-tab" id="tabBtn_shortages" onclick="switchTab('shortages')">🏥 نواقص الفروع</button>
+      <button class="pill-tab" id="tabBtn_statements" onclick="switchTab('statements')">📋 البيانات <span class="pill-badge" id="statementsCountPill" style="display:none;">0</span></button>
       <button class="pill-tab" id="tabBtn_reports" onclick="switchTab('reports')">📊 التقارير</button>
       <button class="pill-tab" id="tabBtn_masterData" style="display:none;" onclick="switchTab('masterData')">🗂️ البيانات الأساسية</button>
       <button class="pill-tab" id="tabBtn_settings" style="display:none;" onclick="switchTab('settings')">⚙️ الإعدادات</button>
     </div>
-
     <!-- 1. المخزون والبحث -->
     <div id="view_inventory">
       <div class="inv-stack" id="inventoryList"></div>
     </div>
 
-    <!-- 2. عرض السعر -->
+    <!-- 2. نواقص الأدوية (بطلب من الدكاترة) -->
+    <div id="view_medShortages" style="display:none;">
+      <div class="bento-card">
+        <div class="bento-head">
+          <h3>💊 نواقص الأدوية (بطلب من الدكاترة)</h3>
+          <button class="btn-add-p" onclick="openScanner('medShortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button>
+        </div>
+        <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">ابحث عن دواء من المخزون أو اكتب اسم أي دواء غير مسجل لدينا يدوياً:</p>
+
+        <!-- البحث السريع من المخزون -->
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+          <input type="text" id="medShortSearchInp" placeholder="ابحث في المخزون لإضافة دواء..." oninput="searchForSubModule('medShortages', this.value)" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);outline:none;">
+          <button type="button" class="inline-scan-btn" onclick="openScanner('medShortages')" title="مسح بالليزر"><svg width="20" height="20"><use href="#icon-laser-scanner"></use></svg></button>
+        </div>
+        <div id="medShortSearchResults" class="sub-search-dropdown"></div>
+
+        <!-- إضافة يدوية لأي دواء غير موجود -->
+        <div style="background:var(--card-alt);border:1.5px dashed var(--primary);border-radius:14px;padding:10px;margin-bottom:12px;">
+          <div style="font-size:0.74rem;font-weight:900;color:var(--primary-dark);margin-bottom:6px;">✍️ أو اكتب اسم دواء غير موجود في النظام:</div>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr 0.6fr auto;gap:6px;">
+            <input type="text" id="medShortCustomNameInp" placeholder="اسم الدواء والتركيز..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomMedShortage();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;outline:none;">
+            <input type="text" id="medShortDoctorInp" placeholder="اسم الدكتور / العيادة" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;outline:none;">
+            <input type="number" id="medShortQtyInp" min="1" value="1" placeholder="العدد" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;text-align:center;outline:none;">
+            <button type="button" class="btn-add-p" onclick="addCustomMedShortage()" style="padding:0 12px;border-radius:10px;">+ إضافة</button>
+          </div>
+        </div>
+
+        <div id="medShortagesListContainer"></div>
+      </div>
+    </div>
+
+    <!-- 3. عرض السعر -->
     <div id="view_pricing" style="display:none;">
       <div class="gold-banner">
         <div style="font-size:0.82rem;font-weight:800;">إجمالي السعر:</div>
@@ -333,7 +441,7 @@
       </div>
     </div>
 
-    <!-- 3. تواريخ الصلاحية -->
+    <!-- 4. تواريخ الصلاحية -->
     <div id="view_expiry" style="display:none;">
       <div class="bento-card">
         <div class="bento-head"><h3>📅 تسجيل تواريخ الصلاحية</h3><button class="btn-add-p" onclick="openScanner('expiry')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button></div>
@@ -351,7 +459,7 @@
       <div class="bento-card"><div class="bento-head"><h3>الأصناف المسجلة تواريخها</h3><span class="b-chip b-exp" id="expRegisteredCount">0 صنف</span></div><div id="expRegisteredList"></div></div>
     </div>
 
-    <!-- 4. طباعة الباركود -->
+    <!-- 5. طباعة الباركود -->
     <div id="view_barcodeOrder" style="display:none;">
       <div class="bento-card">
         <div class="bento-head"><h3>🏷️ طباعة الباركود</h3><button class="btn-add-p" onclick="openScanner('barcodeOrder')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح (+1)</button></div>
@@ -359,7 +467,7 @@
           <select id="boGroupSelect" onchange="renderBarcodeOrders()" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-weight:800;">
             <option value="مجموعة 1">المجموعة النشطة: مجموعة 1</option><option value="مجموعة 2">المجموعة النشطة: مجموعة 2</option><option value="مجموعة 3">المجموعة النشطة: مجموعة 3</option><option value="مجموعة 4">المجموعة النشطة: مجموعة 4</option>
           </select>
-          <button class="btn-sub" id="btnClearPrintedBO" style="display:none;color:#DC2626;" onclick="clearPrintedBarcodeOrders()">🗑️ حذف المطبوع</button>
+          <button class="btn-sub" id="btnClearPrintedBO" style="color:#DC2626;" onclick="clearPrintedBarcodeOrders()">🗑️ حذف المطبوع</button>
         </div>
         <button type="button" class="btn-glow" style="margin-bottom:10px;padding:11px;" onclick="printZebraOCareLabels()">🖨️ طباعة ملصقات Zebra (60×40 مم)</button>
         <div style="display:flex;gap:6px;align-items:center;">
@@ -371,10 +479,10 @@
       </div>
     </div>
 
-    <!-- 5. النواقص والفروع -->
+    <!-- 6. نواقص الفروع -->
     <div id="view_shortages" style="display:none;">
       <div class="bento-card">
-        <div class="bento-head"><h3>🏥 النواقص والفروع</h3><button class="btn-add-p" onclick="openScanner('shortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح (+1)</button></div>
+        <div class="bento-head"><h3>🏥 نواقص الفروع</h3><button class="btn-add-p" onclick="openScanner('shortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح (+1)</button></div>
         <select id="branchSelect" onchange="renderShortages()" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-weight:800;margin-bottom:10px;">
           <option value="فرع الشرائع">🏪 فرع الشرائع</option>
           <option value="فرع النوارية">🏪 فرع النوارية</option>
@@ -389,10 +497,49 @@
       </div>
     </div>
 
-    <!-- 6. منظومة التقارير الـ 5 الرسمية -->
+    <!-- 7. صفحة البيانات الإدارية (تُفتح عناوينها من إعدادات المشرف) -->
+    <div id="view_statements" style="display:none;">
+      <div class="bento-card">
+        <div class="bento-head">
+          <h3>📋 تسجيل البيانات والطلبات الإدارية</h3>
+          <button class="btn-add-p" onclick="openScanner('statementSearch')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button>
+        </div>
+
+        <div id="statementsEmptyNotice" style="text-align:center;padding:24px;color:var(--muted);font-size:0.82rem;display:none;">
+          لا توجد بيانات مفتوحة حالياً من قِبل الإدارة.
+        </div>
+
+        <div id="statementsActiveArea">
+          <div class="inp-wrap">
+            <label>اختر عنوان البيان المفتوح:</label>
+            <select id="activeStatementSelect" onchange="renderStatementsView()" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid var(--primary);background:var(--light);color:var(--text);font-weight:900;outline:none;"></select>
+          </div>
+          <div id="activeStatementDesc" style="font-size:0.74rem;color:var(--muted);margin-bottom:10px;"></div>
+
+          <!-- بحث سريع من المخزون -->
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+            <input type="text" id="stmtSearchInp" placeholder="ابحث من المخزون أو امسح بالليزر..." oninput="searchForSubModule('statements', this.value)" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);outline:none;">
+            <button type="button" class="inline-scan-btn" onclick="openScanner('statementSearch')" title="مسح بالليزر"><svg width="20" height="20"><use href="#icon-laser-scanner"></use></svg></button>
+          </div>
+          <div id="stmtSearchResults" class="sub-search-dropdown"></div>
+
+          <!-- إدخال نصي أو صنف + الكمية + ملاحظة -->
+          <div style="display:grid;grid-template-columns:1.5fr 0.6fr 1fr auto;gap:6px;margin-bottom:12px;">
+            <input type="text" id="stmtItemTextInp" placeholder="اسم الصنف أو البيان..." style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+            <input type="number" id="stmtQtyInp" min="1" value="1" placeholder="العدد" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;text-align:center;outline:none;">
+            <input type="text" id="stmtNoteInp" placeholder="ملاحظة / فرع..." onkeydown="if(event.key==='Enter'){event.preventDefault();addStatementEntry();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+            <button type="button" class="btn-add-p" onclick="addStatementEntry()" style="padding:0 12px;border-radius:10px;">+ تسجيل</button>
+          </div>
+
+          <div id="statementEntriesContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. منظومة التقارير الرسمية -->
     <div id="view_reports" style="display:none;">
       <div class="bento-card">
-        <div class="bento-head"><h3>📊 منظومة التقارير الـ 5 الرسمية</h3></div>
+        <div class="bento-head"><h3>📊 منظومة التقارير الرسمية</h3></div>
         <div class="rep-grid">
           <div class="rep-box">
             <h4>1️⃣ تواريخ الصلاحية</h4>
@@ -407,7 +554,7 @@
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('barcodeOrder')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('barcodeOrder')">PDF</button></div>
           </div>
           <div class="rep-box">
-            <h4>3️⃣ النواقص والفروع</h4>
+            <h4>3️⃣ نواقص الفروع</h4>
             <select id="shortageReportBranchFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
               <option value="ALL">الكل (جميع الفروع)</option>
               <option value="فرع الشرائع">فرع الشرائع</option>
@@ -424,8 +571,26 @@
             <button class="btn-sub" onclick="openReportPreview('fia')">👁️ معاينة</button>
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('fia')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('fia')">PDF</button></div>
           </div>
+          <div class="rep-box">
+            <h4>5️⃣ نواقص الأدوية (الدكاترة)</h4>
+            <select id="medShortReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
+              <option value="ALL">الكل (الحالية + التي وصلت)</option>
+              <option value="ACTIVE">قيد المتابعة والطلب</option>
+              <option value="ARRIVED">تم الوصول (المؤرشفة)</option>
+            </select>
+            <button class="btn-sub" onclick="openReportPreview('medShortages')">👁️ معاينة</button>
+            <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('medShortages')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('medShortages')">PDF</button></div>
+          </div>
+          <div class="rep-box">
+            <h4>6️⃣ البيانات الإدارية</h4>
+            <select id="statementReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
+              <option value="ALL">جميع البيانات المفتوحة</option>
+            </select>
+            <button class="btn-sub" onclick="openReportPreview('statements')">👁️ معاينة</button>
+            <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('statements')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('statements')">PDF</button></div>
+          </div>
         </div>
-        <div class="bento-head"><h3>5️⃣ العلامات التجارية (الشركات)</h3></div>
+        <div class="bento-head"><h3>7️⃣ العلامات التجارية (الشركات)</h3></div>
         <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
           <input type="text" id="brandSearchInp" placeholder="ابحث عن شركة (بيبي جوي، جرجنز، بيجن)..." oninput="renderBrandsGrid()" style="flex:1;padding:9px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);outline:none;">
           <button type="button" class="inline-scan-btn" style="width:38px;height:38px;" onclick="openScanner('brandSearch')" title="مسح بالليزر"><svg width="18" height="18"><use href="#icon-laser-scanner"></use></svg></button>
@@ -434,7 +599,7 @@
       </div>
     </div>
 
-    <!-- 7. البيانات الأساسية (مستقلة + تعديل رقم الصنف + تعدد الباركود حتى 7) -->
+    <!-- 9. البيانات الأساسية -->
     <div id="view_masterData" style="display:none;">
       <div class="bento-card">
         <div class="bento-head">
@@ -504,8 +669,20 @@
       </div>
     </div>
 
-    <!-- 8. إعدادات المطور الشاملة -->
+    <!-- 10. إعدادات المطور الشاملة -->
     <div id="view_settings" style="display:none;">
+      <!-- إضافة بيان ديناميكي للموظفين -->
+      <div class="bento-card">
+        <div class="bento-head"><h3>📋 إضافة بيان إداري للموظفين (يُضاف للتقارير تلقائياً)</h3></div>
+        <p style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">افتح بياناً بأي عنوان (مثل: تحويل فروع، طلبية إدارة، مرتجعات) ليظهر فوراً في حسابات الموظفين للتسجيل فيه:</p>
+        <div style="display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:6px;margin-bottom:10px;">
+          <input type="text" id="newStatementTitleInp" placeholder="عنوان البيان (مثلاً: تحويلات اليوم)..." style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+          <input type="text" id="newStatementDescInp" placeholder="توضيح للموظفين (اختياري)..." onkeydown="if(event.key==='Enter'){event.preventDefault();createAdminStatementTopic();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+          <button type="button" class="btn-add-p" onclick="createAdminStatementTopic()" style="padding:0 13px;border-radius:10px;">+ فتح بيان</button>
+        </div>
+        <div id="adminStatementTopicsList"></div>
+      </div>
+
       <div class="bento-card">
         <div class="bento-head"><h3>📄 التحديث الأسبوعي من تقارير ICP الثلاثة</h3></div>
         <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">ارفع ملفات ICP الخام مباشرة كما تنزل من النظام دون أي تعديل، ويعرض لك التطبيق الفروقات قبل الاعتماد:</p>
@@ -525,7 +702,6 @@
           <label class="icp-pick-btn">اختيار ملف<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="handleIcpThreeFiles('english', this)"></label>
         </div>
 
-        <!-- مربع الاستثناءات التفاعلي لحماية الأسعار -->
         <div style="background:var(--card-alt);border:1.5px solid var(--border);border-radius:14px;padding:11px;margin:10px 0;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
             <strong style="font-size:0.78rem;color:var(--text);">🛡️ مربع الاستثناءات (محمية من تغيير السعر)</strong>
@@ -621,9 +797,9 @@
     <!-- شريط التنقل السفلي -->
     <nav class="bottom-dock">
       <button class="dock-btn active" id="bottomNav_inventory" onclick="switchTab('inventory')"><span class="ico">📦</span><span>المخزون</span></button>
-      <button class="dock-btn" id="bottomNav_pricing" onclick="switchTab('pricing')"><span class="ico">💰</span><span>عرض السعر</span></button>
+      <button class="dock-btn" id="bottomNav_medShortages" onclick="switchTab('medShortages')"><span class="ico">💊</span><span>نواقص الأدوية</span></button>
       <div class="dock-fab" onclick="openScanner('search')"><svg width="26" height="26"><use href="#icon-laser-scanner"></use></svg></div>
-      <button class="dock-btn" id="bottomNav_barcodeOrder" onclick="switchTab('barcodeOrder')"><span class="ico">🏷️</span><span>الباركود</span></button>
+      <button class="dock-btn" id="bottomNav_statements" onclick="switchTab('statements')"><span class="ico">📋</span><span>البيانات</span></button>
       <button class="dock-btn" id="bottomNav_reports" onclick="switchTab('reports')"><span class="ico">📊</span><span>التقارير</span></button>
     </nav>
   </div>
@@ -673,7 +849,7 @@
     </div>
   </div>
 
-  <!-- نافذة الماسح الليزري عالي الدقة (310px) -->
+  <!-- نافذة الماسح الليزري عالي الدقة -->
   <div id="scannerModal">
     <div class="modal-box" style="background:#000;color:#fff;">
       <div class="modal-head" style="background:#0B1218;border-color:rgba(255,255,255,0.12);">
@@ -698,7 +874,6 @@
   </div>
 
   <div class="toast" id="toastBox"></div>
-
   <script>
     function safeGetStorage(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } }
 
@@ -723,7 +898,13 @@
     let priceCart = safeGetStorage('ocare_price_cart', []);
     let barcodeOrders = safeGetStorage('ocare_barcode_orders', []);
     let shortagesList = safeGetStorage('ocare_shortages_list', []);
+    let medShortagesList = safeGetStorage('ocare_med_shortages_list', []);
+    let medShortagesArrived = safeGetStorage('ocare_med_shortages_arrived', []);
+    let statementTopics = safeGetStorage('ocare_statement_topics', []);
+    let statementEntries = safeGetStorage('ocare_statement_entries', []);
     let auditLogs = safeGetStorage('ocare_audit_logs', []);
+    let offlinePendingKeys = safeGetStorage('ocare_offline_pending_keys', []);
+
     let scannerInstance = null, scannerTargetMode = 'search', torchEnabled = false, activeBrandName = '';
     let activeMasterItem = null, activeMasterBarcodes = [];
     let currentZoomLevel = 2, activeCurrentTab = 'inventory';
@@ -734,6 +915,83 @@
       t.innerText = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2500);
     }
+
+    // --- إدارة الاتصال بدون إنترنت والمزامنة التلقائية عند عودة الشبكة ---
+    function updateNetworkStatusBadge() {
+      const pill = document.getElementById('netStatusBadge');
+      if (!pill) return;
+      const isOnline = navigator.onLine;
+      const pendingCnt = offlinePendingKeys.length;
+      if (isOnline) {
+        pill.classList.remove('offline');
+        pill.innerText = pendingCnt > 0 ? `🔄 جاري المزامنة (${pendingCnt})` : '🟢 متصل';
+      } else {
+        pill.classList.add('offline');
+        pill.innerText = pendingCnt > 0 ? `🟠 بدون نت (${pendingCnt} محفوظ)` : '🟠 وضع بدون نت';
+      }
+    }
+
+    function queueOfflineSyncKey(key) {
+      if (!offlinePendingKeys.includes(key)) {
+        offlinePendingKeys.push(key);
+        localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
+      }
+      updateNetworkStatusBadge();
+    }
+
+    function getLocalPayloadForSyncKey(key) {
+      if (key === 'appConfig') return appConfig;
+      if (key === 'customProducts') return customCloudProducts;
+      if (key === 'storeImagesMap') return storeImagesMap;
+      if (key === 'englishNamesMap') return englishNamesMap;
+      if (key === 'masterEdits') return masterEdits;
+      if (key === 'excludedPriceList') return excludedPriceList;
+      if (key === 'savedBatches') return cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
+      if (key === 'barcodeOrders') return barcodeOrders;
+      if (key === 'shortagesList') return shortagesList;
+      if (key === 'medShortagesList') return medShortagesList;
+      if (key === 'medShortagesArrived') return medShortagesArrived;
+      if (key === 'statementTopics') return statementTopics;
+      if (key === 'statementEntries') return statementEntries;
+      if (key === 'auditLogs') return auditLogs;
+      return null;
+    }
+
+    function flushOfflineSyncQueue() {
+      if (!navigator.onLine || !cloudRef || !offlinePendingKeys.length) {
+        updateNetworkStatusBadge();
+        return;
+      }
+      const keysToFlush = [...offlinePendingKeys];
+      keysToFlush.forEach(k => {
+        const rawVal = getLocalPayloadForSyncKey(k);
+        if (rawVal === null) {
+          offlinePendingKeys = offlinePendingKeys.filter(x => x !== k);
+          localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
+          return;
+        }
+        let payload = rawVal;
+        if (Array.isArray(rawVal)) payload = rawVal.length === 0 ? ['_EMPTY_'] : rawVal;
+        else if (['savedBatches', 'masterEdits', 'englishNamesMap'].includes(k)) {
+          payload = (!rawVal || Object.keys(rawVal).length === 0) ? { _empty: true } : rawVal;
+        }
+        cloudRef.child(k).set(payload).then(() => {
+          offlinePendingKeys = offlinePendingKeys.filter(x => x !== k);
+          localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
+          updateNetworkStatusBadge();
+          if (offlinePendingKeys.length === 0) showToast('✅ تمت مزامنة جميع البيانات المحفوظة بدون نت');
+        }).catch(() => {});
+      });
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkStatusBadge();
+      flushOfflineSyncQueue();
+    });
+    window.addEventListener('offline', () => {
+      updateNetworkStatusBadge();
+      showToast('🟠 انقطع الإنترنت: سيتم الحفظ محلياً والمزامنة تلقائياً عند العودة');
+    });
 
     function changeSystemTheme(themeKey, saveCloud) {
       const valid = themeKey || 'clinical-daylight';
@@ -934,10 +1192,18 @@
 
     function pushDataToFirebase(key, val) {
       if (!cloudRef || isApplyingRemoteUpdate) return;
+      if (!navigator.onLine) {
+        queueOfflineSyncKey(key);
+        return;
+      }
       let payload = val;
       if (Array.isArray(val)) payload = val.length === 0 ? ['_EMPTY_'] : val;
-      else if (key === 'savedBatches' || key === 'masterEdits' || key === 'englishNamesMap') payload = (!val || Object.keys(val).length === 0) ? { _empty: true } : val;
-      cloudRef.child(key).set(payload).catch(() => {});
+      else if (['savedBatches', 'masterEdits', 'englishNamesMap'].includes(key)) {
+        payload = (!val || Object.keys(val).length === 0) ? { _empty: true } : val;
+      }
+      cloudRef.child(key).set(payload).catch(() => {
+        queueOfflineSyncKey(key);
+      });
     }
 
     function logAuditAction(act) {
@@ -959,11 +1225,19 @@
 
     function initRealtimeFirebaseSync() {
       if (!db || !cloudRef) return;
+      try {
+        db.ref('.info/connected').on('value', (snap) => {
+          if (snap.val() === true) flushOfflineSyncQueue();
+        });
+      } catch(e) {}
+
       cloudRef.on('value', (snap) => {
         const data = snap.val();
         if (!data) return;
         isApplyingRemoteUpdate = true;
-        if (data.appConfig) {
+        const pendingSet = new Set(offlinePendingKeys);
+
+        if (data.appConfig && !pendingSet.has('appConfig')) {
           appConfig = {
             adminPin: String(data.appConfig.adminPin || '2020'),
             empPin: String(data.appConfig.empPin || '1235'),
@@ -979,36 +1253,73 @@
           changeSystemTheme(appConfig.activeTheme, false);
           if (currentUser && currentUser.role === 'admin') renderSettingsUI();
         }
-        if (data.storeImagesMap && typeof data.storeImagesMap === 'object') {
+        if (data.storeImagesMap && typeof data.storeImagesMap === 'object' && !pendingSet.has('storeImagesMap')) {
           storeImagesMap = data.storeImagesMap;
           localStorage.setItem('ocare_store_images_map', JSON.stringify(storeImagesMap));
         }
-        if (data.englishNamesMap && typeof data.englishNamesMap === 'object') {
+        if (data.englishNamesMap && typeof data.englishNamesMap === 'object' && !pendingSet.has('englishNamesMap')) {
           const cleanEn = {};
           Object.keys(data.englishNamesMap).forEach(k => { if (k !== '_empty' && data.englishNamesMap[k]) cleanEn[k] = data.englishNamesMap[k]; });
           englishNamesMap = cleanEn;
           localStorage.setItem('ocare_english_names_map', JSON.stringify(englishNamesMap));
         }
-        if (data.masterEdits !== undefined) {
+        if (data.masterEdits !== undefined && !pendingSet.has('masterEdits')) {
           masterEdits = cleanMasterEditsMap(data.masterEdits);
           localStorage.setItem('ocare_master_edits', JSON.stringify(masterEdits));
         }
-        if (data.excludedPriceList) {
+        if (data.excludedPriceList && !pendingSet.has('excludedPriceList')) {
           excludedPriceList = cleanArray(data.excludedPriceList);
           localStorage.setItem('ocare_excluded_prices', JSON.stringify(excludedPriceList));
           if (currentUser && currentUser.role === 'admin') renderExcludedRulesUI();
         }
-        customCloudProducts = cleanArray(data.customProducts);
-        localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
-        const cloudBatches = cleanBatchesMap(data.savedBatches);
+        if (!pendingSet.has('customProducts')) {
+          customCloudProducts = cleanArray(data.customProducts);
+          localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+        }
+        const cloudBatches = !pendingSet.has('savedBatches') ? cleanBatchesMap(data.savedBatches) : cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
         localStorage.setItem('ocare_saved_batches', JSON.stringify(cloudBatches));
         rebuildAllProductsList(cloudBatches);
-        barcodeOrders = cleanArray(data.barcodeOrders);
-        localStorage.setItem('ocare_barcode_orders', JSON.stringify(barcodeOrders));
-        shortagesList = cleanArray(data.shortagesList);
-        localStorage.setItem('ocare_shortages_list', JSON.stringify(shortagesList));
-        if (data.auditLogs) { auditLogs = cleanArray(data.auditLogs); localStorage.setItem('ocare_audit_logs', JSON.stringify(auditLogs)); }
-        renderInventory(); renderPriceCalc(); renderRegisteredExpiryList(); renderBarcodeOrders(); renderShortages(); renderAuditLogs(); updateNotifBadge(); updateMasterEditedBadge();
+
+        if (!pendingSet.has('barcodeOrders')) {
+          barcodeOrders = cleanArray(data.barcodeOrders);
+          localStorage.setItem('ocare_barcode_orders', JSON.stringify(barcodeOrders));
+        }
+        if (!pendingSet.has('shortagesList')) {
+          shortagesList = cleanArray(data.shortagesList);
+          localStorage.setItem('ocare_shortages_list', JSON.stringify(shortagesList));
+        }
+        if (!pendingSet.has('medShortagesList')) {
+          medShortagesList = cleanArray(data.medShortagesList);
+          localStorage.setItem('ocare_med_shortages_list', JSON.stringify(medShortagesList));
+        }
+        if (!pendingSet.has('medShortagesArrived')) {
+          medShortagesArrived = cleanArray(data.medShortagesArrived);
+          localStorage.setItem('ocare_med_shortages_arrived', JSON.stringify(medShortagesArrived));
+        }
+        if (!pendingSet.has('statementTopics')) {
+          statementTopics = cleanArray(data.statementTopics);
+          localStorage.setItem('ocare_statement_topics', JSON.stringify(statementTopics));
+        }
+        if (!pendingSet.has('statementEntries')) {
+          statementEntries = cleanArray(data.statementEntries);
+          localStorage.setItem('ocare_statement_entries', JSON.stringify(statementEntries));
+        }
+        if (data.auditLogs && !pendingSet.has('auditLogs')) {
+          auditLogs = cleanArray(data.auditLogs);
+          localStorage.setItem('ocare_audit_logs', JSON.stringify(auditLogs));
+        }
+
+        renderInventory();
+        renderMedShortages();
+        renderPriceCalc();
+        renderRegisteredExpiryList();
+        renderBarcodeOrders();
+        renderShortages();
+        syncStatementDropdowns();
+        renderStatementsView();
+        renderAuditLogs();
+        updateNotifBadge();
+        updateMasterEditedBadge();
         isApplyingRemoteUpdate = false;
       });
     }
@@ -1067,6 +1378,7 @@
         merged.push(p);
       });
       allProducts = merged;
+      localStorage.setItem('ocare_cached_base_products', JSON.stringify(baseExcelProducts));
       const el = document.getElementById('fiaDatalist');
       if (el) el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
       updateMasterEditedBadge();
@@ -1128,7 +1440,7 @@
     function updateGreetingVisibility(tab) {
       const gEl = document.getElementById('userGreeting');
       if (!gEl || !currentUser) return;
-      const calmTabs = ['pricing', 'expiry', 'barcodeOrder', 'reports', 'masterData', 'settings'];
+      const calmTabs = ['medShortages', 'pricing', 'expiry', 'barcodeOrder', 'statements', 'reports', 'masterData', 'settings'];
       gEl.innerText = `مرحباً، ${currentUser.name}`;
       gEl.style.display = calmTabs.includes(tab) ? 'block' : 'none';
     }
@@ -1138,14 +1450,13 @@
       const isAdm = currentUser.role === 'admin';
       document.getElementById('tabBtn_masterData').style.display = isAdm ? 'flex' : 'none';
       document.getElementById('tabBtn_settings').style.display = isAdm ? 'flex' : 'none';
-      document.getElementById('btnClearPrintedBO').style.display = isAdm ? 'inline-block' : 'none';
       document.querySelectorAll('.admin-export-btns').forEach(el => { el.style.display = isAdm ? 'flex' : 'none'; });
       updateGreetingVisibility(activeCurrentTab);
       updateNotifBadge();
       if (isAdm) { renderSettingsUI(); updateMasterEditedBadge(); }
     }
 
-    // --- طباعة ملصقات Zebra 60×40 مم المطابقة لتصميم ICP ---
+    // --- طباعة ملصقات Zebra 60×40 مم ---
     function printZebraOCareLabels() {
       const grp = document.getElementById('boGroupSelect').value;
       const list = barcodeOrders.filter(x => x.group === grp && !x.done);
@@ -1396,7 +1707,7 @@
       showToast('✅ تم حفظ التعديلات ومزامنتها فوراً');
     }
 
-    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة (متوافق مع إزاحة أعمدة ICP) ---
+    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة + مربع الاستثناءات التفاعلي ---
     const icpThreeBuffers = { price: null, barcode: null, english: null };
     const icpSlotLayouts = { price: '', barcode: '', english: '' };
     let pendingIcpDeltas = {};
@@ -1476,7 +1787,6 @@
       return String(v ?? '').replace(/\.0$/, '').replace(/\.$/, '').trim();
     }
 
-    // قراءة ذكية تتعامل مع إزاحة أعمدة Crystal Reports في ملفات ICP الخام وتلغي تذييل الصفحة
     function parseSmartIcpSheet(wb, slot) {
       const sheet = wb.Sheets[wb.SheetNames[0]];
       const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
@@ -1501,8 +1811,6 @@
       const rawHeaders = (matrix[headerRowIdx] || []).map((h, i) => String(h || '').trim() || `col_${i}`);
       const sampleRows = matrix.slice(headerRowIdx + 1, headerRowIdx + 15).filter(r => r && r.some(v => String(v || '').trim() !== ''));
 
-      // 1) تقرير الأسعار المزاح من ICP (تحديد سعر.xlsx):
-      // Col 0 = بالضريبة، Col 3 = الباركود الدولي، Col 4 = الوحدة، Col 5 = اسم الصنف، Col 6 = رقم الصنف
       const isShiftedIcpPrice = sampleRows.length > 0 && sampleRows.some(r =>
         r.length >= 7 &&
         !isNaN(parseFloat(r[0])) &&
@@ -1511,8 +1819,6 @@
         String(r[5] || '').trim().length > 1
       );
 
-      // 2) تقرير الفئات المزاح من ICP (تحديد فئة.xlsx):
-      // Col 0 = رقم المرجع، Col 2 = الفئة، Col 3 = الوحدة، Col 4 = اسم الصنف، Col 5 = رقم الصنف
       const isShiftedIcpCat = !isShiftedIcpPrice && sampleRows.length > 0 && sampleRows.some(r =>
         r.length >= 6 &&
         isUnitToken(r[3]) &&
@@ -1560,7 +1866,6 @@
         return { records, layoutLabel: 'تقرير الفئات ICP' };
       }
 
-      // 3) كشف ذكي لملف الأسماء الإنجليزية إذا كان مزاحاً من ICP
       if (slot === 'english' && sampleRows.length > 0) {
         const codeHeaderIdx = rawHeaders.findIndex(h => h.includes('رقم الصنف') || h.toLowerCase().includes('item code'));
         const headerLooksShifted = codeHeaderIdx >= 0 && sampleRows.every(r => !/^\d+$/.test(cleanIcpCode(r[codeHeaderIdx])));
@@ -1593,7 +1898,6 @@
         }
       }
 
-      // 4) القراءة القياسية للأعمدة المتطابقة مع العناوين
       for (let r = headerRowIdx + 1; r < matrix.length; r++) {
         const rowArr = matrix[r] || [];
         const joined = rowArr.map(x => String(x || '')).join(' ');
@@ -2057,6 +2361,12 @@
 
     async function autoLoadInventoryFromServer() {
       const savedBatches = cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
+      const cachedBase = safeGetStorage('ocare_cached_base_products', []);
+      if (Array.isArray(cachedBase) && cachedBase.length > 0 && baseExcelProducts.length === 0) {
+        baseExcelProducts = cachedBase;
+        rebuildAllProductsList(savedBatches);
+        renderInventory();
+      }
       for (const fileName of ['تحديد السعر والقسم.xlsx', 'pharmacy_data.xlsx', 'inventory.xlsx']) {
         try {
           const res = await fetch(fileName);
@@ -2116,9 +2426,9 @@
           const valLen = String(r[c] !== undefined && r[c] !== null ? r[c] : '').length;
           if (valLen + 6 > maxLen) maxLen = valLen + 6;
         });
-        if (c.includes('اسم الصنف') || c.includes('بالإنجليزية')) return { wch: Math.max(maxLen, 44) };
+        if (c.includes('اسم الصنف') || c.includes('بالإنجليزية') || c.includes('البيان')) return { wch: Math.max(maxLen, 44) };
         if (c.includes('باركود')) return { wch: Math.max(maxLen, 22) };
-        if (c.includes('الفئة') || c.includes('الجهة')) return { wch: Math.max(maxLen, 22) };
+        if (c.includes('الفئة') || c.includes('الجهة') || c.includes('الدكتور')) return { wch: Math.max(maxLen, 22) };
         if (c.includes('رقم الصنف')) return { wch: Math.max(maxLen, 16) };
         if (c.includes('تاريخ')) return { wch: Math.max(maxLen, 18) };
         return { wch: Math.max(maxLen, 15) };
@@ -2185,7 +2495,6 @@
       });
       writeStyledExcelWorkbook(rows, 'المخزون', 'مخزون_أوكير_الكامل.xlsx');
     }
-
     // --- عرض المخزون ---
     function renderInventory() {
       const qInp = document.getElementById('mainSearch');
@@ -2197,6 +2506,7 @@
       const filtered = searchRes.items;
       const isEnSearch = searchRes.lang === 'en';
       const box = document.getElementById('inventoryList');
+      if (!box) return;
       if (!filtered.length) {
         box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة للبحث.</div>`;
         return;
@@ -2259,6 +2569,139 @@
         new QRCode(box, { text: scanCode || '0', width: 210, height: 210, correctLevel: QRCode.CorrectLevel.M });
       }
       document.getElementById('qrZoomModal').style.display = 'flex';
+    }
+
+    // --- نواقص الأدوية (بطلب من الدكاترة) ---
+    function syncMedShortages() {
+      localStorage.setItem('ocare_med_shortages_list', JSON.stringify(medShortagesList));
+      localStorage.setItem('ocare_med_shortages_arrived', JSON.stringify(medShortagesArrived));
+      pushDataToFirebase('medShortagesList', medShortagesList);
+      pushDataToFirebase('medShortagesArrived', medShortagesArrived);
+      renderMedShortages();
+    }
+
+    function addMedShortageFromProduct(uid) {
+      if (checkMaintenanceBlock()) return;
+      const p = allProducts.find(x => x.uid === uid);
+      if (!p) return;
+      const docName = (document.getElementById('medShortDoctorInp') && document.getElementById('medShortDoctorInp').value.trim()) || '';
+      const ex = medShortagesList.find(x => x.uid === uid && x.status !== 'arrived');
+      if (ex) {
+        ex.qty = (parseInt(ex.qty, 10) || 1) + 1;
+        if (docName) ex.doctor = docName;
+      } else {
+        medShortagesList.unshift({
+          id: 'ms_' + Date.now(),
+          uid: p.uid,
+          item_number: p.item_number || '-',
+          barcode: p.barcode || '-',
+          name: p.name,
+          doctor: docName,
+          qty: 1,
+          status: 'waiting',
+          by: currentUser ? currentUser.name : 'موظف',
+          date: new Date().toLocaleDateString('ar-SA')
+        });
+      }
+      syncMedShortages();
+      showToast(`💊 أضيف لنواقص الأدوية: ${p.name}`);
+    }
+
+    function addCustomMedShortage() {
+      if (checkMaintenanceBlock()) return;
+      const nameInp = document.getElementById('medShortCustomNameInp');
+      const docInp = document.getElementById('medShortDoctorInp');
+      const qtyInp = document.getElementById('medShortQtyInp');
+      const name = String((nameInp && nameInp.value) || '').trim();
+      if (!name) return alert('يرجى كتابة اسم الدواء المطلوب');
+      const doctor = String((docInp && docInp.value) || '').trim();
+      const qty = Math.max(1, parseInt((qtyInp && qtyInp.value) || '1', 10) || 1);
+
+      medShortagesList.unshift({
+        id: 'ms_' + Date.now(),
+        uid: '',
+        item_number: 'غير مسجل',
+        barcode: '-',
+        name,
+        doctor,
+        qty,
+        status: 'waiting',
+        by: currentUser ? currentUser.name : 'موظف',
+        date: new Date().toLocaleDateString('ar-SA')
+      });
+
+      if (nameInp) nameInp.value = '';
+      if (qtyInp) qtyInp.value = '1';
+      syncMedShortages();
+      logAuditAction(`إضافة نقص دواء (${name})`);
+      showToast(`💊 تمت إضافة (${name}) لقائمة نواقص الأدوية`);
+    }
+
+    function setMedShortageStatus(id, newStatus) {
+      if (checkMaintenanceBlock()) return;
+      const idx = medShortagesList.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = medShortagesList[idx];
+
+      if (newStatus === 'arrived') {
+        const archivedItem = {
+          ...item,
+          status: 'arrived',
+          arrivedDate: new Date().toLocaleDateString('ar-SA'),
+          arrivedBy: currentUser ? currentUser.name : 'موظف'
+        };
+        medShortagesArrived.unshift(archivedItem);
+        medShortagesList.splice(idx, 1);
+        syncMedShortages();
+        logAuditAction(`تأكيد وصول دواء (${item.name})`);
+        showToast('✅ تم الوصول: حُذف من القائمة ورُحّل إلى التقارير');
+        return;
+      }
+
+      item.status = newStatus;
+      item.statusUpdatedBy = currentUser ? currentUser.name : 'موظف';
+      syncMedShortages();
+      showToast(newStatus === 'ordered' ? '🚚 تم تحديث الحالة: تم الطلب' : '⏳ بانتظار الطلب');
+    }
+
+    function deleteMedShortage(id) {
+      if (checkMaintenanceBlock()) return;
+      medShortagesList = medShortagesList.filter(x => x.id !== id);
+      syncMedShortages();
+      showToast('🗑️ تم حذف الصنف');
+    }
+
+    function renderMedShortages() {
+      const box = document.getElementById('medShortagesListContainer');
+      const pill = document.getElementById('medShortCountPill');
+      if (pill) {
+        pill.style.display = medShortagesList.length > 0 ? 'inline-block' : 'none';
+        pill.innerText = medShortagesList.length;
+      }
+      if (!box) return;
+      if (!medShortagesList.length) {
+        box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:0.8rem;">لا توجد نواقص أدوية مسجلة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = medShortagesList.map(it => {
+        const st = it.status || 'waiting';
+        return `<div class="calc-row" style="align-items:flex-start;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:0.84rem;font-weight:900;color:var(--text);">${escapeHtmlSafe(it.name)}</div>
+            <div style="font-size:0.71rem;color:var(--muted);margin-top:2px;">
+              رقم: <strong>${escapeHtmlSafe(it.item_number)}</strong> | العدد: <strong>${it.qty}</strong>
+              ${it.doctor ? ` | 🩺 د. <strong>${escapeHtmlSafe(it.doctor)}</strong>` : ''}
+              | 📅 ${it.date || ''}
+            </div>
+            <div class="med-status-group">
+              <button type="button" class="ms-btn ${st === 'waiting' ? 'active-wait' : ''}" onclick="setMedShortageStatus('${it.id}','waiting')">⏳ بانتظار الطلب</button>
+              <button type="button" class="ms-btn ${st === 'ordered' ? 'active-ordered' : ''}" onclick="setMedShortageStatus('${it.id}','ordered')">🚚 تم الطلب</button>
+              <button type="button" class="ms-btn arrive-btn" onclick="setMedShortageStatus('${it.id}','arrived')">✅ تم الوصول</button>
+            </div>
+          </div>
+          <button type="button" onclick="deleteMedShortage('${it.id}')" title="حذف" style="border:none;background:rgba(239,68,68,0.14);color:#DC2626;padding:6px 8px;border-radius:9px;cursor:pointer;flex-shrink:0;">🗑️</button>
+        </div>`;
+      }).join('');
     }
 
     // --- عرض السعر ---
@@ -2366,7 +2809,7 @@
       </div>`).join('');
     }
 
-    // --- طباعة الباركود ---
+    // --- طباعة الباركود (مع السماح للموظف والمشرف بحذف المطبوع) ---
     function syncBarcodeOrders() { localStorage.setItem('ocare_barcode_orders', JSON.stringify(barcodeOrders)); pushDataToFirebase('barcodeOrders', barcodeOrders); renderBarcodeOrders(); }
 
     function addItemToBarcodeOrder(uid) {
@@ -2388,13 +2831,14 @@
         const liveP = allProducts.find(x => x.uid === it.uid || (it.item_number && x.item_number === it.item_number));
         const dispName = liveP ? liveP.name : it.name;
         const dispNum = liveP ? (liveP.item_number || it.item_number) : it.item_number;
+        const canDelete = isAdm || Boolean(it.done);
         return `<div class="bo-card ${it.done ? 'printed' : ''}">
           <div class="bo-num">${dispNum}</div>
           <div style="font-size:0.75rem;font-weight:800;text-align:center;height:34px;overflow:hidden;">${dispName}</div>
-          <div class="bo-pill ${it.done ? 'done' : ''}" onclick="toggleBarcodeOrderDone('${it.uid}','${it.group}')">${it.done ? '✔️ مطبوع' : 'مطبوع / غير مطبوع'}</div>
+          <div class="bo-pill ${it.done ? 'done' : ''}" onclick="toggleBarcodeOrderDone('${it.uid}','${it.group}')">${it.done ? '✔️ تم الطباعة (اضغط للإلغاء)' : 'غير مطبوع (اضغط لتأكيد الطباعة)'}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="stepper"><button onclick="changeBOQty('${it.uid}','${it.group}',-1)">-</button><span>${it.qty}</span><button onclick="changeBOQty('${it.uid}','${it.group}',1)">+</button></div>
-            ${isAdm ? `<button onclick="deleteBOItem('${it.uid}','${it.group}')" style="border:none;background:rgba(239,68,68,0.16);color:#DC2626;padding:5px 8px;border-radius:8px;cursor:pointer;">🗑️</button>` : ''}
+            ${canDelete ? `<button onclick="deleteBOItem('${it.uid}','${it.group}')" title="حذف الملصق" style="border:none;background:rgba(239,68,68,0.16);color:#DC2626;padding:5px 8px;border-radius:8px;cursor:pointer;">🗑️</button>` : ''}
           </div>
         </div>`;
       }).join('');
@@ -2405,10 +2849,17 @@
       if (it) { it.done = !it.done; syncBarcodeOrders(); }
     }
     function changeBOQty(uid, grp, d) { const it = barcodeOrders.find(x => x.uid === uid && x.group === grp); if (it) { it.qty = Math.max(1, it.qty + d); syncBarcodeOrders(); } }
-    function deleteBOItem(uid, grp) { barcodeOrders = barcodeOrders.filter(x => !(x.uid === uid && x.group === grp)); syncBarcodeOrders(); }
-    function clearPrintedBarcodeOrders() { barcodeOrders = barcodeOrders.filter(x => !x.done); syncBarcodeOrders(); }
+    function deleteBOItem(uid, grp) { barcodeOrders = barcodeOrders.filter(x => !(x.uid === uid && x.group === grp)); syncBarcodeOrders(); showToast('🗑️ تم حذف الملصق'); }
+    function clearPrintedBarcodeOrders() {
+      const grp = document.getElementById('boGroupSelect').value;
+      const before = barcodeOrders.length;
+      barcodeOrders = barcodeOrders.filter(x => !(x.group === grp && x.done));
+      if (barcodeOrders.length === before) return showToast('لا توجد ملصقات محددة كمطبوعة في هذه المجموعة');
+      syncBarcodeOrders();
+      showToast('🗑️ تم حذف جميع الملصقات المطبوعة');
+    }
 
-    // --- النواقص والفروع ---
+    // --- نواقص الفروع ---
     function syncShortages() { localStorage.setItem('ocare_shortages_list', JSON.stringify(shortagesList)); pushDataToFirebase('shortagesList', shortagesList); renderShortages(); }
 
     function addItemToShortages(uid) {
@@ -2441,6 +2892,207 @@
     function setShortQty(uid, br, val) { const it = shortagesList.find(x => x.uid === uid && x.branch === br); if (it) { it.qty = Math.max(1, parseInt(val, 10) || 1); syncShortages(); } }
     function deleteShortItem(uid, br) { shortagesList = shortagesList.filter(x => !(x.uid === uid && x.branch === br)); syncShortages(); }
 
+    // --- البيانات الإدارية الديناميكية (يفتحها المشرف في الإعدادات وتظهر للموظفين والتقارير) ---
+    function syncStatementsData() {
+      localStorage.setItem('ocare_statement_topics', JSON.stringify(statementTopics));
+      localStorage.setItem('ocare_statement_entries', JSON.stringify(statementEntries));
+      pushDataToFirebase('statementTopics', statementTopics);
+      pushDataToFirebase('statementEntries', statementEntries);
+      syncStatementDropdowns();
+      renderStatementsView();
+      if (currentUser && currentUser.role === 'admin') renderAdminStatementTopics();
+    }
+
+    function createAdminStatementTopic() {
+      if (!currentUser || currentUser.role !== 'admin') return alert('⛔ هذه الصلاحية للمشرف فقط');
+      const titleInp = document.getElementById('newStatementTitleInp');
+      const descInp = document.getElementById('newStatementDescInp');
+      const title = String((titleInp && titleInp.value) || '').trim();
+      const desc = String((descInp && descInp.value) || '').trim();
+      if (!title) return alert('يرجى كتابة عنوان البيان');
+
+      statementTopics.unshift({
+        id: 'st_' + Date.now(),
+        title,
+        desc,
+        active: true,
+        createdBy: currentUser.name,
+        createdAt: new Date().toLocaleDateString('ar-SA')
+      });
+
+      if (titleInp) titleInp.value = '';
+      if (descInp) descInp.value = '';
+      syncStatementsData();
+      logAuditAction(`فتح بيان إداري جديد (${title})`);
+      showToast(`📋 تم فتح بيان "${title}" وإرساله للموظفين والتقارير`);
+    }
+
+    function toggleStatementTopicActive(id) {
+      const t = statementTopics.find(x => x.id === id);
+      if (!t) return;
+      t.active = t.active === false ? true : false;
+      syncStatementsData();
+    }
+
+    function deleteAdminStatementTopic(id) {
+      const t = statementTopics.find(x => x.id === id);
+      if (!t) return;
+      if (!confirm(`هل تريد حذف بيان "${t.title}" وجميع السجلات المرتبطة به؟`)) return;
+      statementTopics = statementTopics.filter(x => x.id !== id);
+      statementEntries = statementEntries.filter(x => x.topicId !== id);
+      syncStatementsData();
+      logAuditAction(`حذف بيان إداري (${t.title})`);
+    }
+
+    function renderAdminStatementTopics() {
+      const box = document.getElementById('adminStatementTopicsList');
+      if (!box) return;
+      if (!statementTopics.length) {
+        box.innerHTML = `<div style="font-size:0.74rem;color:var(--muted);text-align:center;padding:8px;">لم يتم فتح أي بيانات بعد.</div>`;
+        return;
+      }
+      box.innerHTML = statementTopics.map(t => {
+        const cnt = statementEntries.filter(e => e.topicId === t.id).length;
+        return `<div class="calc-row" style="opacity:${t.active === false ? '0.55' : '1'};">
+          <div style="flex:1;">
+            <strong style="font-size:0.8rem;">📋 ${escapeHtmlSafe(t.title)}</strong>
+            <span class="b-chip b-exp">${cnt} سجل</span>
+            <div style="font-size:0.69rem;color:var(--muted);">${t.desc ? escapeHtmlSafe(t.desc) + ' | ' : ''}${t.active === false ? 'مغلق' : 'مفتوح للموظفين'}</div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn-sub" onclick="toggleStatementTopicActive('${t.id}')">${t.active === false ? 'فتح' : 'إغلاق'}</button>
+            <button type="button" class="btn-sub" style="color:#DC2626;" onclick="deleteAdminStatementTopic('${t.id}')">حذف</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function syncStatementDropdowns() {
+      const openTopics = statementTopics.filter(t => t.active !== false);
+      const pill = document.getElementById('statementsCountPill');
+      if (pill) {
+        pill.style.display = openTopics.length > 0 ? 'inline-block' : 'none';
+        pill.innerText = openTopics.length;
+      }
+
+      const sel = document.getElementById('activeStatementSelect');
+      if (sel) {
+        const prevVal = sel.value;
+        sel.innerHTML = openTopics.map(t => `<option value="${t.id}">📋 ${escapeHtmlSafe(t.title)}</option>`).join('');
+        if (prevVal && openTopics.some(t => t.id === prevVal)) sel.value = prevVal;
+      }
+
+      const repSel = document.getElementById('statementReportFilter');
+      if (repSel) {
+        const prevRep = repSel.value;
+        repSel.innerHTML = `<option value="ALL">جميع البيانات (${statementTopics.length})</option>` +
+          statementTopics.map(t => `<option value="${t.id}">${escapeHtmlSafe(t.title)}</option>`).join('');
+        if (prevRep && (prevRep === 'ALL' || statementTopics.some(t => t.id === prevRep))) repSel.value = prevRep;
+      }
+    }
+
+    function selectProductForStatement(uid) {
+      const p = allProducts.find(x => x.uid === uid);
+      if (!p) return;
+      document.getElementById('stmtItemTextInp').value = `${p.name} (${p.item_number})`;
+      document.getElementById('stmtItemTextInp').setAttribute('data-code', p.item_number || '-');
+      document.getElementById('stmtItemTextInp').setAttribute('data-barcode', p.barcode || '-');
+      document.getElementById('stmtSearchResults').style.display = 'none';
+      document.getElementById('stmtSearchInp').value = '';
+      document.getElementById('stmtQtyInp').focus();
+    }
+
+    function addStatementEntry() {
+      if (checkMaintenanceBlock()) return;
+      const sel = document.getElementById('activeStatementSelect');
+      const topicId = sel ? sel.value : '';
+      const topic = statementTopics.find(t => t.id === topicId);
+      if (!topic) return alert('لا يوجد بيان مفتوح حالياً');
+
+      const textInp = document.getElementById('stmtItemTextInp');
+      const qtyInp = document.getElementById('stmtQtyInp');
+      const noteInp = document.getElementById('stmtNoteInp');
+      const itemText = String((textInp && textInp.value) || '').trim();
+      if (!itemText) return alert('يرجى كتابة اسم الصنف أو محتوى البيان');
+
+      const qty = Math.max(1, parseInt((qtyInp && qtyInp.value) || '1', 10) || 1);
+      const note = String((noteInp && noteInp.value) || '').trim();
+      const code = (textInp && textInp.getAttribute('data-code')) || '-';
+      const barcode = (textInp && textInp.getAttribute('data-barcode')) || '-';
+
+      statementEntries.unshift({
+        id: 'ste_' + Date.now(),
+        topicId: topic.id,
+        topicTitle: topic.title,
+        item_number: code,
+        barcode,
+        itemName: itemText,
+        qty,
+        note,
+        by: currentUser ? currentUser.name : 'موظف',
+        date: new Date().toLocaleDateString('ar-SA')
+      });
+
+      if (textInp) {
+        textInp.value = '';
+        textInp.removeAttribute('data-code');
+        textInp.removeAttribute('data-barcode');
+      }
+      if (qtyInp) qtyInp.value = '1';
+      if (noteInp) noteInp.value = '';
+      syncStatementsData();
+      showToast(`✅ تم التسجيل في "${topic.title}"`);
+    }
+
+    function deleteStatementEntry(id) {
+      if (checkMaintenanceBlock()) return;
+      statementEntries = statementEntries.filter(x => x.id !== id);
+      syncStatementsData();
+      showToast('🗑️ تم حذف السجل');
+    }
+
+    function renderStatementsView() {
+      const openTopics = statementTopics.filter(t => t.active !== false);
+      const emptyEl = document.getElementById('statementsEmptyNotice');
+      const activeEl = document.getElementById('statementsActiveArea');
+      if (!emptyEl || !activeEl) return;
+
+      if (!openTopics.length) {
+        emptyEl.style.display = 'block';
+        activeEl.style.display = 'none';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      activeEl.style.display = 'block';
+
+      const sel = document.getElementById('activeStatementSelect');
+      const topicId = sel ? sel.value : openTopics[0].id;
+      const topic = openTopics.find(t => t.id === topicId) || openTopics[0];
+      const descEl = document.getElementById('activeStatementDesc');
+      if (descEl) descEl.innerText = topic.desc ? `📝 ${topic.desc}` : '';
+
+      const list = statementEntries.filter(e => e.topicId === topic.id);
+      const box = document.getElementById('statementEntriesContainer');
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.8rem;">لا توجد سجلات مضافة في (${escapeHtmlSafe(topic.title)}) حتى الآن.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(e => `
+        <div class="calc-row">
+          <div style="flex:1;">
+            <div style="font-size:0.83rem;font-weight:900;">${escapeHtmlSafe(e.itemName)}</div>
+            <div style="font-size:0.71rem;color:var(--muted);">
+              العدد: <strong>${e.qty}</strong>
+              ${e.note ? ` | ملاحظة: <strong>${escapeHtmlSafe(e.note)}</strong>` : ''}
+              | 👤 ${escapeHtmlSafe(e.by)} (${e.date})
+            </div>
+          </div>
+          <button type="button" onclick="deleteStatementEntry('${e.id}')" style="border:none;background:rgba(239,68,68,0.16);color:#DC2626;padding:6px 8px;border-radius:8px;cursor:pointer;">🗑️</button>
+        </div>
+      `).join('');
+    }
+
     // --- التنبيهات ---
     function updateNotifBadge() {
       const regCount = allProducts.filter(p => p.batches && p.batches.length > 0).length;
@@ -2463,7 +3115,7 @@
       document.getElementById('alertsModal').style.display = 'flex';
     }
 
-    // --- التقارير الـ 5 الرسمية ---
+    // --- منظومة التقارير الرسمية ---
     function renderBrandsGrid() {
       const q = (document.getElementById('brandSearchInp').value || '').trim().toLowerCase(), map = {};
       allProducts.forEach(p => {
@@ -2505,7 +3157,7 @@
         const filteredShortages = selBranch === 'ALL'
           ? shortagesList.filter(x => validBranches.includes(x.branch))
           : shortagesList.filter(x => x.branch === selBranch);
-        const titleLabel = selBranch === 'ALL' ? 'تقرير النواقص - جميع الفروع' : `تقرير النواقص - ${selBranch}`;
+        const titleLabel = selBranch === 'ALL' ? 'تقرير نواقص الفروع - الكل' : `تقرير النواقص - ${selBranch}`;
         return {
           title: titleLabel,
           rows: filteredShortages.map(x => {
@@ -2518,6 +3170,44 @@
               'العدد': x.qty
             };
           })
+        };
+      }
+      if (type === 'medShortages') {
+        const mode = (document.getElementById('medShortReportFilter') && document.getElementById('medShortReportFilter').value) || 'ALL';
+        const statusLabel = (s) => s === 'arrived' ? 'تم الوصول' : (s === 'ordered' ? 'تم الطلب' : 'بانتظار الطلب');
+        let combined = [];
+        if (mode === 'ACTIVE') combined = [...medShortagesList];
+        else if (mode === 'ARRIVED') combined = [...medShortagesArrived];
+        else combined = [...medShortagesList, ...medShortagesArrived];
+
+        return {
+          title: 'تقرير نواقص الأدوية (طلب الدكاترة)',
+          rows: combined.map(x => ({
+            'رقم الصنف': x.item_number || '-',
+            'اسم الدواء': x.name,
+            'الكمية': x.qty,
+            'الدكتور / الجهة': x.doctor || '-',
+            'الحالة': statusLabel(x.status),
+            'التاريخ': x.arrivedDate || x.date || '-',
+            'الموظف': x.by || '-'
+          }))
+        };
+      }
+      if (type === 'statements') {
+        const filterId = (document.getElementById('statementReportFilter') && document.getElementById('statementReportFilter').value) || 'ALL';
+        const topicObj = statementTopics.find(t => t.id === filterId);
+        const filteredEntries = filterId === 'ALL' ? statementEntries : statementEntries.filter(e => e.topicId === filterId);
+        return {
+          title: topicObj ? `بيان: ${topicObj.title}` : 'تقرير البيانات الإدارية',
+          rows: filteredEntries.map(e => ({
+            'عنوان البيان': e.topicTitle,
+            'رقم الصنف': e.item_number || '-',
+            'البيان / الصنف': e.itemName,
+            'العدد': e.qty,
+            'ملاحظة': e.note || '-',
+            'الموظف': e.by || '-',
+            'التاريخ': e.date || '-'
+          }))
         };
       }
       return { title: 'تقرير', rows: [] };
@@ -2553,7 +3243,14 @@
 
     // --- البحث داخل الصفحات الفرعية ---
     function searchForSubModule(mod, val) {
-      const map = { pricing: 'priceSearchResults', expiry: 'expSearchResults', barcodeOrder: 'boSearchResults', shortages: 'shortSearchResults' };
+      const map = {
+        medShortages: 'medShortSearchResults',
+        pricing: 'priceSearchResults',
+        expiry: 'expSearchResults',
+        barcodeOrder: 'boSearchResults',
+        shortages: 'shortSearchResults',
+        statements: 'stmtSearchResults'
+      };
       const box = document.getElementById(map[mod]); if (!box) return;
       const qRaw = String(val || '').trim();
       if (!qRaw) { box.style.display = 'none'; return; }
@@ -2582,13 +3279,15 @@
     }
 
     function handleSubModuleSelect(mod, uid) {
-      if (mod === 'pricing') { addToPriceCalc(uid); document.getElementById('priceSearchResults').style.display = 'none'; document.getElementById('priceSearchInp').value = ''; }
+      if (mod === 'medShortages') { addMedShortageFromProduct(uid); document.getElementById('medShortSearchResults').style.display = 'none'; document.getElementById('medShortSearchInp').value = ''; }
+      else if (mod === 'pricing') { addToPriceCalc(uid); document.getElementById('priceSearchResults').style.display = 'none'; document.getElementById('priceSearchInp').value = ''; }
       else if (mod === 'expiry') selectProductForExpiry(uid);
       else if (mod === 'barcodeOrder') { addItemToBarcodeOrder(uid); document.getElementById('boSearchResults').style.display = 'none'; document.getElementById('boSearchInp').value = ''; }
       else if (mod === 'shortages') { addItemToShortages(uid); document.getElementById('shortSearchResults').style.display = 'none'; document.getElementById('shortSearchInp').value = ''; }
+      else if (mod === 'statements') selectProductForStatement(uid);
     }
 
-    // --- الماسح الليزري عالي الدقة والسرعة (310px) ---
+    // --- الماسح الليزري عالي الدقة ---
     function applyCameraHardwareEnhancements(targetZoom) {
       try {
         const video = document.querySelector("#reader video");
@@ -2666,10 +3365,12 @@
         triggerScannerSuccessFeedback(); stopScanner();
         const parsed = parseDrugOrStandardBarcode(raw), found = findProductSmart(parsed.barcode);
         if (scannerTargetMode === 'search') { switchTab('inventory'); document.getElementById('mainSearch').value = found ? (found.item_number || found.barcode) : parsed.barcode; renderInventory(); }
+        else if (scannerTargetMode === 'medShortages') { if (found) addMedShortageFromProduct(found.uid); else { document.getElementById('medShortCustomNameInp').value = parsed.barcode; showToast(`⚠️ غير موجود بالمخزون: اكتبه يدوياً`); } }
         else if (scannerTargetMode === 'price') { if (found) addToPriceCalc(found.uid); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
         else if (scannerTargetMode === 'expiry') { if (found) selectProductForExpiry(found.uid, parsed.expiryDate); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
         else if (scannerTargetMode === 'barcodeOrder') { if (found) addItemToBarcodeOrder(found.uid); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
         else if (scannerTargetMode === 'shortages') { if (found) addItemToShortages(found.uid); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
+        else if (scannerTargetMode === 'statementSearch') { if (found) selectProductForStatement(found.uid); else { document.getElementById('stmtItemTextInp').value = parsed.barcode; } }
         else if (scannerTargetMode === 'brandSearch') {
           if (found) { document.getElementById('brandSearchInp').value = String(found.name || '').split(/\s+/)[0]; renderBrandsGrid(); }
           else showToast(`⚠️ غير موجود (${parsed.barcode})`);
@@ -2719,17 +3420,19 @@
     // --- التنقل بين الصفحات ---
     function switchTab(tab) {
       activeCurrentTab = tab;
-      ['inventory','pricing','expiry','barcodeOrder','shortages','reports','masterData','settings'].forEach(v => {
+      ['inventory','medShortages','pricing','expiry','barcodeOrder','shortages','statements','reports','masterData','settings'].forEach(v => {
         const el = document.getElementById('view_' + v); if (el) el.style.display = v === tab ? 'block' : 'none';
         const b = document.getElementById('tabBtn_' + v); if (b) b.classList.toggle('active', v === tab);
         const nb = document.getElementById('bottomNav_' + v); if (nb) nb.classList.toggle('active', v === tab);
       });
       updateGreetingVisibility(tab);
+      if (tab === 'medShortages') renderMedShortages();
       if (tab === 'pricing') renderPriceCalc();
       if (tab === 'expiry') renderRegisteredExpiryList();
       if (tab === 'barcodeOrder') renderBarcodeOrders();
       if (tab === 'shortages') renderShortages();
-      if (tab === 'reports') renderBrandsGrid();
+      if (tab === 'statements') { syncStatementDropdowns(); renderStatementsView(); }
+      if (tab === 'reports') { syncStatementDropdowns(); renderBrandsGrid(); }
       if (tab === 'masterData') updateMasterEditedBadge();
       if (tab === 'settings') renderSettingsUI();
     }
@@ -2748,6 +3451,7 @@
       changeSystemTheme(appConfig.activeTheme || 'clinical-daylight', false);
       renderAuditLogs();
       renderExcludedRulesUI();
+      renderAdminStatementTopics();
       const enBadge = document.getElementById('linkedEnglishNamesBadge');
       const enCount = Object.keys(englishNamesMap || {}).length;
       if (enBadge && enCount > 0) enBadge.innerText = `🌐 إجمالي الأسماء الإنجليزية المربوطة سحابياً: ${enCount} صنف`;
@@ -2802,13 +3506,17 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateNetworkStatusBadge();
       changeSystemTheme(localStorage.getItem('ocare_selected_theme') || appConfig.activeTheme || 'clinical-daylight', false);
       addExpiryBatchRow();
       initRealtimeFirebaseSync();
       const s = safeGetStorage('ocare_session_user', null);
       if (s && s.name) { currentUser = s; document.getElementById('loginOverlay').style.display = 'none'; applyPermissionsUI(); }
       autoLoadInventoryFromServer();
+      renderMedShortages();
       renderPriceCalc();
+      syncStatementDropdowns();
+      renderStatementsView();
     });
   </script>
   <script>
