@@ -209,12 +209,12 @@
     .app-footer { text-align:center; font-size:0.72rem; font-weight:700; color:var(--muted); padding:14px 10px 6px; margin-top:auto; }
 
     /* الشريط السفلي */
-    nav.bottom-dock { position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto; background:#FFFFFF; border-top:1px solid #E2E8F0; display:flex; justify-content:space-around; align-items:center; padding:7px 6px 12px; box-shadow:0 -4px 20px rgba(15,23,42,0.06); z-index:900; }
-    .dock-btn { border:none; background:transparent; color:#64748B; font-size:0.68rem; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; }
+/* الشريط السفلي */
+    nav.bottom-dock { position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto; background:#FFFFFF; border-top:1px solid #E2E8F0; display:grid; grid-template-columns:1fr 1fr 64px 1fr 1fr; justify-items:center; align-items:center; padding:7px 4px 12px; box-shadow:0 -4px 20px rgba(15,23,42,0.06); z-index:900; }
+    .dock-btn { width:100%; border:none; background:transparent; color:#64748B; font-size:0.63rem; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; white-space:nowrap; }
     .dock-btn.active { color:#0D9488; }
     .dock-btn span.ico { font-size:1.15rem; }
     .dock-fab { position:relative; top:-15px; width:54px; height:54px; border-radius:18px; background:#0D9488; color:#FFFFFF; border:4px solid #F1F5F9; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(13,148,136,0.35); }
-
     /* النوافذ المنبثقة */
     #previewModal, #scannerModal, #addCustomProductModal, #qrZoomModal, #alertsModal { position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px; }
     .modal-box { background:var(--card-solid); color:var(--text); width:100%; max-width:480px; max-height:88vh; border-radius:22px; border:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
