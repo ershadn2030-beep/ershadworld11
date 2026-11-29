@@ -93,9 +93,6 @@
     .center-brand-stack .ar { font-size:1.68rem; font-weight:900; color:#0B1957; line-height:1.05; }
     .center-brand-stack .en { font-size:0.62rem; font-weight:800; color:#475569; letter-spacing:3.8px; margin-top:1px; }
 
-    .net-status-pill { font-size:0.66rem; font-weight:800; padding:3px 9px; border-radius:20px; background:#ECFDF5; color:#059669; border:1px solid #A7F3D0; display:inline-flex; align-items:center; gap:4px; }
-    .net-status-pill.offline { background:#FFFBEB; color:#D97706; border-color:#FDE68A; }
-
     .greeting-display-bar {
       display:none;
       text-align:right;
@@ -146,7 +143,7 @@
     .btn-sub { background:var(--card-alt); color:var(--text); border:1px solid var(--border); padding:6px 8px; border-radius:9px; font-size:0.75rem; font-weight:800; cursor:pointer; }
 
     /* أزرار حالة نواقص الأدوية الثلاثة */
-    .med-status-group { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+    .med-status-group { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
     .ms-btn { padding:5px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:0.71rem; font-weight:800; cursor:pointer; transition:0.15s; }
     .ms-btn.active-wait { background:#FFFBEB; color:#B45309; border-color:#F59E0B; }
     .ms-btn.active-ordered { background:#EFF6FF; color:#1D4ED8; border-color:#3B82F6; }
@@ -342,16 +339,13 @@
           <div class="en">O CARE</div>
         </div>
 
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="netStatusBadge" class="net-status-pill" title="حالة الاتصال والمزامنة">🟢 متصل</span>
-          <button class="nav-circle-icon" onclick="openAlertsModal()" title="التنبيهات">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="notif-dot" id="notifBadge">0</span>
-          </button>
-        </div>
+        <button class="nav-circle-icon" onclick="openAlertsModal()" title="التنبيهات">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notifBadge">0</span>
+        </button>
       </div>
 
       <!-- الترحيب بخط Lalezar في الصفحات الهادئة فقط -->
@@ -386,11 +380,11 @@
       <div class="inv-stack" id="inventoryList"></div>
     </div>
 
-    <!-- 2. نواقص الأدوية (بطلب من الدكاترة) -->
+    <!-- 2. نواقص الأدوية -->
     <div id="view_medShortages" style="display:none;">
       <div class="bento-card">
         <div class="bento-head">
-          <h3>💊 نواقص الأدوية (بطلب من الدكاترة)</h3>
+          <h3>💊 نواقص الأدوية</h3>
           <button class="btn-add-p" onclick="openScanner('medShortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button>
         </div>
         <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">ابحث عن دواء من المخزون أو اكتب اسم أي دواء غير مسجل لدينا يدوياً:</p>
@@ -402,14 +396,15 @@
         </div>
         <div id="medShortSearchResults" class="sub-search-dropdown"></div>
 
-        <!-- إضافة يدوية لأي دواء غير موجود -->
+        <!-- إضافة يدوية لأي دواء غير موجود (متجاوبة مع الجوال والكمبيوتر) -->
         <div style="background:var(--card-alt);border:1.5px dashed var(--primary);border-radius:14px;padding:10px;margin-bottom:12px;">
           <div style="font-size:0.74rem;font-weight:900;color:var(--primary-dark);margin-bottom:6px;">✍️ أو اكتب اسم دواء غير موجود في النظام:</div>
-          <div style="display:grid;grid-template-columns:1.5fr 1fr 0.6fr auto;gap:6px;">
-            <input type="text" id="medShortCustomNameInp" placeholder="اسم الدواء والتركيز..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomMedShortage();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;outline:none;">
-            <input type="text" id="medShortDoctorInp" placeholder="اسم الدكتور / العيادة" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;outline:none;">
-            <input type="number" id="medShortQtyInp" min="1" value="1" placeholder="العدد" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.78rem;text-align:center;outline:none;">
-            <button type="button" class="btn-add-p" onclick="addCustomMedShortage()" style="padding:0 12px;border-radius:10px;">+ إضافة</button>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <input type="text" id="medShortCustomNameInp" placeholder="اسم الدواء والتركيز..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomMedShortage();}" style="flex:1 1 190px;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.8rem;outline:none;">
+            <div style="display:flex;gap:6px;align-items:center;flex:0 0 auto;">
+              <input type="number" id="medShortQtyInp" min="1" value="1" placeholder="العدد" title="العدد" style="width:66px;padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--card-solid);color:var(--text);font-size:0.8rem;font-weight:800;text-align:center;outline:none;">
+              <button type="button" class="btn-add-p" onclick="addCustomMedShortage()" style="padding:9px 14px;border-radius:10px;white-space:nowrap;">+ إضافة</button>
+            </div>
           </div>
         </div>
 
@@ -497,7 +492,7 @@
       </div>
     </div>
 
-    <!-- 7. صفحة البيانات الإدارية (تُفتح عناوينها من إعدادات المشرف) -->
+    <!-- 7. صفحة البيانات الإدارية -->
     <div id="view_statements" style="display:none;">
       <div class="bento-card">
         <div class="bento-head">
@@ -506,10 +501,10 @@
         </div>
 
         <div id="statementsEmptyNotice" style="text-align:center;padding:24px;color:var(--muted);font-size:0.82rem;display:none;">
-          لا توجد بيانات مفتوحة حالياً من قِبل الإدارة.
+          لا توجد بيانات مفتوحة حالياً.
         </div>
 
-        <div id="statementsActiveArea">
+        <div id="statementsActiveArea" style="display:none;">
           <div class="inp-wrap">
             <label>اختر عنوان البيان المفتوح:</label>
             <select id="activeStatementSelect" onchange="renderStatementsView()" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid var(--primary);background:var(--light);color:var(--text);font-weight:900;outline:none;"></select>
@@ -524,11 +519,13 @@
           <div id="stmtSearchResults" class="sub-search-dropdown"></div>
 
           <!-- إدخال نصي أو صنف + الكمية + ملاحظة -->
-          <div style="display:grid;grid-template-columns:1.5fr 0.6fr 1fr auto;gap:6px;margin-bottom:12px;">
-            <input type="text" id="stmtItemTextInp" placeholder="اسم الصنف أو البيان..." style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
-            <input type="number" id="stmtQtyInp" min="1" value="1" placeholder="العدد" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;text-align:center;outline:none;">
-            <input type="text" id="stmtNoteInp" placeholder="ملاحظة / فرع..." onkeydown="if(event.key==='Enter'){event.preventDefault();addStatementEntry();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
-            <button type="button" class="btn-add-p" onclick="addStatementEntry()" style="padding:0 12px;border-radius:10px;">+ تسجيل</button>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;">
+            <input type="text" id="stmtItemTextInp" placeholder="اسم الصنف أو البيان..." style="flex:1 1 170px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+            <input type="text" id="stmtNoteInp" placeholder="ملاحظة / فرع..." onkeydown="if(event.key==='Enter'){event.preventDefault();addStatementEntry();}" style="flex:1 1 120px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+            <div style="display:flex;gap:6px;align-items:center;flex:0 0 auto;">
+              <input type="number" id="stmtQtyInp" min="1" value="1" placeholder="العدد" style="width:62px;padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;font-weight:800;text-align:center;outline:none;">
+              <button type="button" class="btn-add-p" onclick="addStatementEntry()" style="padding:9px 13px;border-radius:10px;white-space:nowrap;">+ تسجيل</button>
+            </div>
           </div>
 
           <div id="statementEntriesContainer"></div>
@@ -572,7 +569,7 @@
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('fia')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('fia')">PDF</button></div>
           </div>
           <div class="rep-box">
-            <h4>5️⃣ نواقص الأدوية (الدكاترة)</h4>
+            <h4>5️⃣ نواقص الأدوية</h4>
             <select id="medShortReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
               <option value="ALL">الكل (الحالية + التي وصلت)</option>
               <option value="ACTIVE">قيد المتابعة والطلب</option>
@@ -675,10 +672,10 @@
       <div class="bento-card">
         <div class="bento-head"><h3>📋 إضافة بيان إداري للموظفين (يُضاف للتقارير تلقائياً)</h3></div>
         <p style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">افتح بياناً بأي عنوان (مثل: تحويل فروع، طلبية إدارة، مرتجعات) ليظهر فوراً في حسابات الموظفين للتسجيل فيه:</p>
-        <div style="display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:6px;margin-bottom:10px;">
-          <input type="text" id="newStatementTitleInp" placeholder="عنوان البيان (مثلاً: تحويلات اليوم)..." style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
-          <input type="text" id="newStatementDescInp" placeholder="توضيح للموظفين (اختياري)..." onkeydown="if(event.key==='Enter'){event.preventDefault();createAdminStatementTopic();}" style="padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
-          <button type="button" class="btn-add-p" onclick="createAdminStatementTopic()" style="padding:0 13px;border-radius:10px;">+ فتح بيان</button>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <input type="text" id="newStatementTitleInp" placeholder="عنوان البيان (مثلاً: تحويلات اليوم)..." style="flex:1 1 160px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+          <input type="text" id="newStatementDescInp" placeholder="توضيح (اختياري)..." onkeydown="if(event.key==='Enter'){event.preventDefault();createAdminStatementTopic();}" style="flex:1 1 140px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+          <button type="button" class="btn-add-p" onclick="createAdminStatementTopic()" style="padding:9px 14px;border-radius:10px;white-space:nowrap;">+ فتح بيان</button>
         </div>
         <div id="adminStatementTopicsList"></div>
       </div>
@@ -876,6 +873,10 @@
   <div class="toast" id="toastBox"></div>
   <script>
     function safeGetStorage(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } }
+    function safeSetStorage(k, v) { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch(e) {} }
+
+    // تنظيف فوري لأي بيانات ضخمة قديمة حجزت مساحة التخزين
+    try { localStorage.removeItem('ocare_cached_base_products'); } catch(e) {}
 
     const firebaseConfig = { databaseURL: "https://ocarepharmacy-b7aae-default-rtdb.firebaseio.com" };
     let db = null, cloudRef = null, isApplyingRemoteUpdate = false;
@@ -916,27 +917,11 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    // --- إدارة الاتصال بدون إنترنت والمزامنة التلقائية عند عودة الشبكة ---
-    function updateNetworkStatusBadge() {
-      const pill = document.getElementById('netStatusBadge');
-      if (!pill) return;
-      const isOnline = navigator.onLine;
-      const pendingCnt = offlinePendingKeys.length;
-      if (isOnline) {
-        pill.classList.remove('offline');
-        pill.innerText = pendingCnt > 0 ? `🔄 جاري المزامنة (${pendingCnt})` : '🟢 متصل';
-      } else {
-        pill.classList.add('offline');
-        pill.innerText = pendingCnt > 0 ? `🟠 بدون نت (${pendingCnt} محفوظ)` : '🟠 وضع بدون نت';
-      }
-    }
-
     function queueOfflineSyncKey(key) {
       if (!offlinePendingKeys.includes(key)) {
         offlinePendingKeys.push(key);
-        localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
+        safeSetStorage('ocare_offline_pending_keys', offlinePendingKeys);
       }
-      updateNetworkStatusBadge();
     }
 
     function getLocalPayloadForSyncKey(key) {
@@ -958,16 +943,13 @@
     }
 
     function flushOfflineSyncQueue() {
-      if (!navigator.onLine || !cloudRef || !offlinePendingKeys.length) {
-        updateNetworkStatusBadge();
-        return;
-      }
+      if (!navigator.onLine || !cloudRef || !offlinePendingKeys.length) return;
       const keysToFlush = [...offlinePendingKeys];
       keysToFlush.forEach(k => {
         const rawVal = getLocalPayloadForSyncKey(k);
         if (rawVal === null) {
           offlinePendingKeys = offlinePendingKeys.filter(x => x !== k);
-          localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
+          safeSetStorage('ocare_offline_pending_keys', offlinePendingKeys);
           return;
         }
         let payload = rawVal;
@@ -977,33 +959,24 @@
         }
         cloudRef.child(k).set(payload).then(() => {
           offlinePendingKeys = offlinePendingKeys.filter(x => x !== k);
-          localStorage.setItem('ocare_offline_pending_keys', JSON.stringify(offlinePendingKeys));
-          updateNetworkStatusBadge();
-          if (offlinePendingKeys.length === 0) showToast('✅ تمت مزامنة جميع البيانات المحفوظة بدون نت');
+          safeSetStorage('ocare_offline_pending_keys', offlinePendingKeys);
         }).catch(() => {});
       });
     }
 
-    window.addEventListener('online', () => {
-      updateNetworkStatusBadge();
-      flushOfflineSyncQueue();
-    });
-    window.addEventListener('offline', () => {
-      updateNetworkStatusBadge();
-      showToast('🟠 انقطع الإنترنت: سيتم الحفظ محلياً والمزامنة تلقائياً عند العودة');
-    });
+    window.addEventListener('online', () => { flushOfflineSyncQueue(); });
 
     function changeSystemTheme(themeKey, saveCloud) {
       const valid = themeKey || 'clinical-daylight';
       document.documentElement.setAttribute('data-theme', valid);
       document.body.setAttribute('data-theme', valid);
-      localStorage.setItem('ocare_selected_theme', valid);
+      safeSetStorage('ocare_selected_theme', valid);
       document.querySelectorAll('.theme-tile').forEach(el => el.classList.remove('active'));
       const tile = document.getElementById('themeCard_' + valid);
       if (tile) tile.classList.add('active');
       if (saveCloud && appConfig) {
         appConfig.activeTheme = valid;
-        localStorage.setItem('ocare_app_config', JSON.stringify(appConfig));
+        safeSetStorage('ocare_app_config', appConfig);
         pushDataToFirebase('appConfig', appConfig);
         showToast('🎨 تم اعتماد الثيم الجديد');
       }
@@ -1209,7 +1182,7 @@
     function logAuditAction(act) {
       auditLogs.unshift({ id: 'l_' + Date.now(), by: currentUser ? currentUser.name : 'مستخدم', action: act, time: new Date().toLocaleString('ar-SA') });
       auditLogs = auditLogs.slice(0, 80);
-      localStorage.setItem('ocare_audit_logs', JSON.stringify(auditLogs));
+      safeSetStorage('ocare_audit_logs', auditLogs);
       pushDataToFirebase('auditLogs', auditLogs);
       renderAuditLogs();
     }
@@ -1221,7 +1194,7 @@
       box.innerHTML = auditLogs.map(l => `<div style="padding:6px 4px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;"><span><strong>👤 ${l.by}:</strong> ${l.action}</span><small style="color:var(--muted);">${l.time}</small></div>`).join('');
     }
 
-    function clearAuditLogs() { auditLogs = []; localStorage.setItem('ocare_audit_logs', '[]'); pushDataToFirebase('auditLogs', []); renderAuditLogs(); }
+    function clearAuditLogs() { auditLogs = []; safeSetStorage('ocare_audit_logs', []); pushDataToFirebase('auditLogs', []); renderAuditLogs(); }
 
     function initRealtimeFirebaseSync() {
       if (!db || !cloudRef) return;
@@ -1249,64 +1222,64 @@
             maintenanceMode: Boolean(data.appConfig.maintenanceMode),
             employees: cleanArray(data.appConfig.employees)
           };
-          localStorage.setItem('ocare_app_config', JSON.stringify(appConfig));
+          safeSetStorage('ocare_app_config', appConfig);
           changeSystemTheme(appConfig.activeTheme, false);
           if (currentUser && currentUser.role === 'admin') renderSettingsUI();
         }
         if (data.storeImagesMap && typeof data.storeImagesMap === 'object' && !pendingSet.has('storeImagesMap')) {
           storeImagesMap = data.storeImagesMap;
-          localStorage.setItem('ocare_store_images_map', JSON.stringify(storeImagesMap));
+          safeSetStorage('ocare_store_images_map', storeImagesMap);
         }
         if (data.englishNamesMap && typeof data.englishNamesMap === 'object' && !pendingSet.has('englishNamesMap')) {
           const cleanEn = {};
           Object.keys(data.englishNamesMap).forEach(k => { if (k !== '_empty' && data.englishNamesMap[k]) cleanEn[k] = data.englishNamesMap[k]; });
           englishNamesMap = cleanEn;
-          localStorage.setItem('ocare_english_names_map', JSON.stringify(englishNamesMap));
+          safeSetStorage('ocare_english_names_map', englishNamesMap);
         }
         if (data.masterEdits !== undefined && !pendingSet.has('masterEdits')) {
           masterEdits = cleanMasterEditsMap(data.masterEdits);
-          localStorage.setItem('ocare_master_edits', JSON.stringify(masterEdits));
+          safeSetStorage('ocare_master_edits', masterEdits);
         }
         if (data.excludedPriceList && !pendingSet.has('excludedPriceList')) {
           excludedPriceList = cleanArray(data.excludedPriceList);
-          localStorage.setItem('ocare_excluded_prices', JSON.stringify(excludedPriceList));
+          safeSetStorage('ocare_excluded_prices', excludedPriceList);
           if (currentUser && currentUser.role === 'admin') renderExcludedRulesUI();
         }
         if (!pendingSet.has('customProducts')) {
           customCloudProducts = cleanArray(data.customProducts);
-          localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+          safeSetStorage('ocare_custom_products', customCloudProducts);
         }
         const cloudBatches = !pendingSet.has('savedBatches') ? cleanBatchesMap(data.savedBatches) : cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
-        localStorage.setItem('ocare_saved_batches', JSON.stringify(cloudBatches));
+        safeSetStorage('ocare_saved_batches', cloudBatches);
         rebuildAllProductsList(cloudBatches);
 
         if (!pendingSet.has('barcodeOrders')) {
           barcodeOrders = cleanArray(data.barcodeOrders);
-          localStorage.setItem('ocare_barcode_orders', JSON.stringify(barcodeOrders));
+          safeSetStorage('ocare_barcode_orders', barcodeOrders);
         }
         if (!pendingSet.has('shortagesList')) {
           shortagesList = cleanArray(data.shortagesList);
-          localStorage.setItem('ocare_shortages_list', JSON.stringify(shortagesList));
+          safeSetStorage('ocare_shortages_list', shortagesList);
         }
         if (!pendingSet.has('medShortagesList')) {
           medShortagesList = cleanArray(data.medShortagesList);
-          localStorage.setItem('ocare_med_shortages_list', JSON.stringify(medShortagesList));
+          safeSetStorage('ocare_med_shortages_list', medShortagesList);
         }
         if (!pendingSet.has('medShortagesArrived')) {
           medShortagesArrived = cleanArray(data.medShortagesArrived);
-          localStorage.setItem('ocare_med_shortages_arrived', JSON.stringify(medShortagesArrived));
+          safeSetStorage('ocare_med_shortages_arrived', medShortagesArrived);
         }
         if (!pendingSet.has('statementTopics')) {
           statementTopics = cleanArray(data.statementTopics);
-          localStorage.setItem('ocare_statement_topics', JSON.stringify(statementTopics));
+          safeSetStorage('ocare_statement_topics', statementTopics);
         }
         if (!pendingSet.has('statementEntries')) {
           statementEntries = cleanArray(data.statementEntries);
-          localStorage.setItem('ocare_statement_entries', JSON.stringify(statementEntries));
+          safeSetStorage('ocare_statement_entries', statementEntries);
         }
         if (data.auditLogs && !pendingSet.has('auditLogs')) {
           auditLogs = cleanArray(data.auditLogs);
-          localStorage.setItem('ocare_audit_logs', JSON.stringify(auditLogs));
+          safeSetStorage('ocare_audit_logs', auditLogs);
         }
 
         renderInventory();
@@ -1378,7 +1351,6 @@
         merged.push(p);
       });
       allProducts = merged;
-      localStorage.setItem('ocare_cached_base_products', JSON.stringify(baseExcelProducts));
       const el = document.getElementById('fiaDatalist');
       if (el) el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
       updateMasterEditedBadge();
@@ -1424,7 +1396,7 @@
           return alert('رمز الدخول غير صحيح!');
         }
       }
-      localStorage.setItem('ocare_session_user', JSON.stringify(currentUser));
+      safeSetStorage('ocare_session_user', currentUser);
       document.getElementById('loginOverlay').style.display = 'none';
       applyPermissionsUI();
       renderInventory();
@@ -1432,7 +1404,7 @@
     }
 
     function handleLogout() {
-      localStorage.removeItem('ocare_session_user');
+      try { localStorage.removeItem('ocare_session_user'); } catch(e) {}
       currentUser = null;
       document.getElementById('loginOverlay').style.display = 'flex';
     }
@@ -1692,11 +1664,11 @@
       const customMatch = customCloudProducts.find(x => x.uid === activeMasterItem.uid);
       if (customMatch) {
         customMatch.item_number = newItemNumber;
-        localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+        safeSetStorage('ocare_custom_products', customCloudProducts);
         pushDataToFirebase('customProducts', customCloudProducts);
       }
 
-      localStorage.setItem('ocare_master_edits', JSON.stringify(masterEdits));
+      safeSetStorage('ocare_master_edits', masterEdits);
       pushDataToFirebase('masterEdits', masterEdits);
       logAuditAction(`تعديل البيانات الأساسية (${newName} | رقم: ${newItemNumber})`);
       rebuildAllProductsList();
@@ -1707,7 +1679,7 @@
       showToast('✅ تم حفظ التعديلات ومزامنتها فوراً');
     }
 
-    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة + مربع الاستثناءات التفاعلي ---
+    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة + مربع الاستثناءات ---
     const icpThreeBuffers = { price: null, barcode: null, english: null };
     const icpSlotLayouts = { price: '', barcode: '', english: '' };
     let pendingIcpDeltas = {};
@@ -1750,7 +1722,7 @@
       }
       excludedPriceList.push(val);
       inp.value = '';
-      localStorage.setItem('ocare_excluded_prices', JSON.stringify(excludedPriceList));
+      safeSetStorage('ocare_excluded_prices', excludedPriceList);
       pushDataToFirebase('excludedPriceList', excludedPriceList);
       renderExcludedRulesUI();
       showToast(`🛡️ تمت إضافة (${val}) للاستثناءات`);
@@ -1758,7 +1730,7 @@
 
     function removePriceExclusionRule(idx) {
       excludedPriceList.splice(idx, 1);
-      localStorage.setItem('ocare_excluded_prices', JSON.stringify(excludedPriceList));
+      safeSetStorage('ocare_excluded_prices', excludedPriceList);
       pushDataToFirebase('excludedPriceList', excludedPriceList);
       renderExcludedRulesUI();
     }
@@ -2169,14 +2141,14 @@
 
       if (Object.keys(pendingIcpEnglishMap).length > 0) {
         englishNamesMap = { ...englishNamesMap, ...pendingIcpEnglishMap };
-        localStorage.setItem('ocare_english_names_map', JSON.stringify(englishNamesMap));
+        safeSetStorage('ocare_english_names_map', englishNamesMap);
         pushDataToFirebase('englishNamesMap', englishNamesMap);
       }
       if (addedNew > 0) {
-        localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+        safeSetStorage('ocare_custom_products', customCloudProducts);
         pushDataToFirebase('customProducts', customCloudProducts);
       }
-      localStorage.setItem('ocare_master_edits', JSON.stringify(masterEdits));
+      safeSetStorage('ocare_master_edits', masterEdits);
       pushDataToFirebase('masterEdits', masterEdits);
       logAuditAction(`اعتماد تحديث ICP الأسبوعي (${Object.keys(pendingIcpDeltas).length} فرق)`);
       rebuildAllProductsList();
@@ -2206,7 +2178,7 @@
       if (!name) return alert('يرجى إدخال اسم الصنف');
       const mainBc = barcode || itemNum || String(Date.now()).slice(-8);
       customCloudProducts.unshift({ uid: 'cp_' + Date.now(), item_number: itemNum || String(Date.now()).slice(-5), barcode: mainBc, barcodes: [mainBc], name, name_en: nameEn, fia, price: Number(price.toFixed(2)), image, batches: [] });
-      localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+      safeSetStorage('ocare_custom_products', customCloudProducts);
       pushDataToFirebase('customProducts', customCloudProducts);
       logAuditAction(`إضافة صنف (${name})`);
       rebuildAllProductsList(); renderInventory();
@@ -2241,7 +2213,7 @@
             return;
           }
 
-          localStorage.setItem('ocare_english_names_map', JSON.stringify(englishNamesMap));
+          safeSetStorage('ocare_english_names_map', englishNamesMap);
           pushDataToFirebase('englishNamesMap', englishNamesMap);
           logAuditAction(`ربط الأسماء الإنجليزية (${linkedCount} صنف)`);
           rebuildAllProductsList();
@@ -2320,7 +2292,7 @@
             }
           });
 
-          localStorage.setItem('ocare_custom_products', JSON.stringify(customCloudProducts));
+          safeSetStorage('ocare_custom_products', customCloudProducts);
           pushDataToFirebase('customProducts', customCloudProducts);
           logAuditAction(`دمج ملف أصناف جديدة (${addedCount} جديد، ${updatedCount} محدث)`);
           rebuildAllProductsList();
@@ -2350,7 +2322,7 @@
             const img = String(r['الصورة'] || r['صورة الصنف'] || r['رابط الصورة'] || r['Image'] || r['Image URL'] || '').trim();
             if (code && img && img.startsWith('http')) { storeImagesMap[code] = img; cnt++; }
           });
-          localStorage.setItem('ocare_store_images_map', JSON.stringify(storeImagesMap));
+          safeSetStorage('ocare_store_images_map', storeImagesMap);
           pushDataToFirebase('storeImagesMap', storeImagesMap);
           rebuildAllProductsList(); renderInventory();
           document.getElementById('linkedImagesCountBadge').innerText = `✅ تم ربط ${cnt} صورة منتج بنجاح!`;
@@ -2361,12 +2333,6 @@
 
     async function autoLoadInventoryFromServer() {
       const savedBatches = cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
-      const cachedBase = safeGetStorage('ocare_cached_base_products', []);
-      if (Array.isArray(cachedBase) && cachedBase.length > 0 && baseExcelProducts.length === 0) {
-        baseExcelProducts = cachedBase;
-        rebuildAllProductsList(savedBatches);
-        renderInventory();
-      }
       for (const fileName of ['تحديد السعر والقسم.xlsx', 'pharmacy_data.xlsx', 'inventory.xlsx']) {
         try {
           const res = await fetch(fileName);
@@ -2426,9 +2392,9 @@
           const valLen = String(r[c] !== undefined && r[c] !== null ? r[c] : '').length;
           if (valLen + 6 > maxLen) maxLen = valLen + 6;
         });
-        if (c.includes('اسم الصنف') || c.includes('بالإنجليزية') || c.includes('البيان')) return { wch: Math.max(maxLen, 44) };
+        if (c.includes('اسم الصنف') || c.includes('بالإنجليزية') || c.includes('البيان') || c.includes('الدواء')) return { wch: Math.max(maxLen, 44) };
         if (c.includes('باركود')) return { wch: Math.max(maxLen, 22) };
-        if (c.includes('الفئة') || c.includes('الجهة') || c.includes('الدكتور')) return { wch: Math.max(maxLen, 22) };
+        if (c.includes('الفئة') || c.includes('الجهة')) return { wch: Math.max(maxLen, 22) };
         if (c.includes('رقم الصنف')) return { wch: Math.max(maxLen, 16) };
         if (c.includes('تاريخ')) return { wch: Math.max(maxLen, 18) };
         return { wch: Math.max(maxLen, 15) };
@@ -2571,10 +2537,10 @@
       document.getElementById('qrZoomModal').style.display = 'flex';
     }
 
-    // --- نواقص الأدوية (بطلب من الدكاترة) ---
+    // --- نواقص الأدوية ---
     function syncMedShortages() {
-      localStorage.setItem('ocare_med_shortages_list', JSON.stringify(medShortagesList));
-      localStorage.setItem('ocare_med_shortages_arrived', JSON.stringify(medShortagesArrived));
+      safeSetStorage('ocare_med_shortages_list', medShortagesList);
+      safeSetStorage('ocare_med_shortages_arrived', medShortagesArrived);
       pushDataToFirebase('medShortagesList', medShortagesList);
       pushDataToFirebase('medShortagesArrived', medShortagesArrived);
       renderMedShortages();
@@ -2584,11 +2550,9 @@
       if (checkMaintenanceBlock()) return;
       const p = allProducts.find(x => x.uid === uid);
       if (!p) return;
-      const docName = (document.getElementById('medShortDoctorInp') && document.getElementById('medShortDoctorInp').value.trim()) || '';
       const ex = medShortagesList.find(x => x.uid === uid && x.status !== 'arrived');
       if (ex) {
         ex.qty = (parseInt(ex.qty, 10) || 1) + 1;
-        if (docName) ex.doctor = docName;
       } else {
         medShortagesList.unshift({
           id: 'ms_' + Date.now(),
@@ -2596,7 +2560,6 @@
           item_number: p.item_number || '-',
           barcode: p.barcode || '-',
           name: p.name,
-          doctor: docName,
           qty: 1,
           status: 'waiting',
           by: currentUser ? currentUser.name : 'موظف',
@@ -2610,11 +2573,9 @@
     function addCustomMedShortage() {
       if (checkMaintenanceBlock()) return;
       const nameInp = document.getElementById('medShortCustomNameInp');
-      const docInp = document.getElementById('medShortDoctorInp');
       const qtyInp = document.getElementById('medShortQtyInp');
       const name = String((nameInp && nameInp.value) || '').trim();
       if (!name) return alert('يرجى كتابة اسم الدواء المطلوب');
-      const doctor = String((docInp && docInp.value) || '').trim();
       const qty = Math.max(1, parseInt((qtyInp && qtyInp.value) || '1', 10) || 1);
 
       medShortagesList.unshift({
@@ -2623,7 +2584,6 @@
         item_number: 'غير مسجل',
         barcode: '-',
         name,
-        doctor,
         qty,
         status: 'waiting',
         by: currentUser ? currentUser.name : 'موظف',
@@ -2635,6 +2595,13 @@
       syncMedShortages();
       logAuditAction(`إضافة نقص دواء (${name})`);
       showToast(`💊 تمت إضافة (${name}) لقائمة نواقص الأدوية`);
+    }
+
+    function changeMedShortQty(id, d) {
+      const it = medShortagesList.find(x => x.id === id);
+      if (!it) return;
+      it.qty = Math.max(1, (parseInt(it.qty, 10) || 1) + d);
+      syncMedShortages();
     }
 
     function setMedShortageStatus(id, newStatus) {
@@ -2689,9 +2656,7 @@
           <div style="flex:1;min-width:0;">
             <div style="font-size:0.84rem;font-weight:900;color:var(--text);">${escapeHtmlSafe(it.name)}</div>
             <div style="font-size:0.71rem;color:var(--muted);margin-top:2px;">
-              رقم: <strong>${escapeHtmlSafe(it.item_number)}</strong> | العدد: <strong>${it.qty}</strong>
-              ${it.doctor ? ` | 🩺 د. <strong>${escapeHtmlSafe(it.doctor)}</strong>` : ''}
-              | 📅 ${it.date || ''}
+              رقم: <strong>${escapeHtmlSafe(it.item_number)}</strong> | 📅 ${it.date || ''}
             </div>
             <div class="med-status-group">
               <button type="button" class="ms-btn ${st === 'waiting' ? 'active-wait' : ''}" onclick="setMedShortageStatus('${it.id}','waiting')">⏳ بانتظار الطلب</button>
@@ -2699,7 +2664,10 @@
               <button type="button" class="ms-btn arrive-btn" onclick="setMedShortageStatus('${it.id}','arrived')">✅ تم الوصول</button>
             </div>
           </div>
-          <button type="button" onclick="deleteMedShortage('${it.id}')" title="حذف" style="border:none;background:rgba(239,68,68,0.14);color:#DC2626;padding:6px 8px;border-radius:9px;cursor:pointer;flex-shrink:0;">🗑️</button>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+            <div class="stepper"><button type="button" onclick="changeMedShortQty('${it.id}',-1)">-</button><span>${it.qty}</span><button type="button" onclick="changeMedShortQty('${it.id}',1)">+</button></div>
+            <button type="button" onclick="deleteMedShortage('${it.id}')" title="حذف" style="border:none;background:rgba(239,68,68,0.14);color:#DC2626;padding:5px 8px;border-radius:8px;cursor:pointer;">🗑️</button>
+          </div>
         </div>`;
       }).join('');
     }
@@ -2710,12 +2678,12 @@
       if (!p) return;
       const ex = priceCart.find(x => x.uid === uid);
       if (ex) ex.qty += 1; else priceCart.push({ uid: p.uid, name: p.name, item_number: p.item_number, price: p.price, qty: 1 });
-      localStorage.setItem('ocare_price_cart', JSON.stringify(priceCart));
+      safeSetStorage('ocare_price_cart', priceCart);
       renderPriceCalc(); showToast(`💰 أضيف لعرض السعر: ${p.name}`);
     }
-    function changePriceCartQty(i, d) { if (!priceCart[i]) return; priceCart[i].qty = Math.max(1, priceCart[i].qty + d); localStorage.setItem('ocare_price_cart', JSON.stringify(priceCart)); renderPriceCalc(); }
-    function removeFromPriceCart(i) { priceCart.splice(i, 1); localStorage.setItem('ocare_price_cart', JSON.stringify(priceCart)); renderPriceCalc(); }
-    function clearPriceCalc() { priceCart = []; localStorage.setItem('ocare_price_cart', '[]'); renderPriceCalc(); }
+    function changePriceCartQty(i, d) { if (!priceCart[i]) return; priceCart[i].qty = Math.max(1, priceCart[i].qty + d); safeSetStorage('ocare_price_cart', priceCart); renderPriceCalc(); }
+    function removeFromPriceCart(i) { priceCart.splice(i, 1); safeSetStorage('ocare_price_cart', priceCart); renderPriceCalc(); }
+    function clearPriceCalc() { priceCart = []; safeSetStorage('ocare_price_cart', []); renderPriceCalc(); }
 
     function renderPriceCalc() {
       const box = document.getElementById('priceCalcList'), totalEl = document.getElementById('priceCalcTotal'), subEl = document.getElementById('priceCalcSubCount');
@@ -2750,7 +2718,7 @@
     function saveBatchesToStorage() {
       const map = {};
       allProducts.forEach(p => { if (p.batches && p.batches.length > 0) map[String(p.barcode || p.item_number || p.uid).replace(/[.#$\[\]\/]/g, '_')] = p.batches; });
-      localStorage.setItem('ocare_saved_batches', JSON.stringify(map));
+      safeSetStorage('ocare_saved_batches', map);
       pushDataToFirebase('savedBatches', map);
     }
 
@@ -2809,8 +2777,8 @@
       </div>`).join('');
     }
 
-    // --- طباعة الباركود (مع السماح للموظف والمشرف بحذف المطبوع) ---
-    function syncBarcodeOrders() { localStorage.setItem('ocare_barcode_orders', JSON.stringify(barcodeOrders)); pushDataToFirebase('barcodeOrders', barcodeOrders); renderBarcodeOrders(); }
+    // --- طباعة الباركود ---
+    function syncBarcodeOrders() { safeSetStorage('ocare_barcode_orders', barcodeOrders); pushDataToFirebase('barcodeOrders', barcodeOrders); renderBarcodeOrders(); }
 
     function addItemToBarcodeOrder(uid) {
       if (checkMaintenanceBlock()) return;
@@ -2860,7 +2828,7 @@
     }
 
     // --- نواقص الفروع ---
-    function syncShortages() { localStorage.setItem('ocare_shortages_list', JSON.stringify(shortagesList)); pushDataToFirebase('shortagesList', shortagesList); renderShortages(); }
+    function syncShortages() { safeSetStorage('ocare_shortages_list', shortagesList); pushDataToFirebase('shortagesList', shortagesList); renderShortages(); }
 
     function addItemToShortages(uid) {
       if (checkMaintenanceBlock()) return;
@@ -2892,10 +2860,10 @@
     function setShortQty(uid, br, val) { const it = shortagesList.find(x => x.uid === uid && x.branch === br); if (it) { it.qty = Math.max(1, parseInt(val, 10) || 1); syncShortages(); } }
     function deleteShortItem(uid, br) { shortagesList = shortagesList.filter(x => !(x.uid === uid && x.branch === br)); syncShortages(); }
 
-    // --- البيانات الإدارية الديناميكية (يفتحها المشرف في الإعدادات وتظهر للموظفين والتقارير) ---
+    // --- البيانات الإدارية الديناميكية ---
     function syncStatementsData() {
-      localStorage.setItem('ocare_statement_topics', JSON.stringify(statementTopics));
-      localStorage.setItem('ocare_statement_entries', JSON.stringify(statementEntries));
+      safeSetStorage('ocare_statement_topics', statementTopics);
+      safeSetStorage('ocare_statement_entries', statementEntries);
       pushDataToFirebase('statementTopics', statementTopics);
       pushDataToFirebase('statementEntries', statementEntries);
       syncStatementDropdowns();
@@ -3066,8 +3034,9 @@
       activeEl.style.display = 'block';
 
       const sel = document.getElementById('activeStatementSelect');
-      const topicId = sel ? sel.value : openTopics[0].id;
+      const topicId = (sel && sel.value) ? sel.value : openTopics[0].id;
       const topic = openTopics.find(t => t.id === topicId) || openTopics[0];
+      if (sel && sel.value !== topic.id) sel.value = topic.id;
       const descEl = document.getElementById('activeStatementDesc');
       if (descEl) descEl.innerText = topic.desc ? `📝 ${topic.desc}` : '';
 
@@ -3181,12 +3150,11 @@
         else combined = [...medShortagesList, ...medShortagesArrived];
 
         return {
-          title: 'تقرير نواقص الأدوية (طلب الدكاترة)',
+          title: 'تقرير نواقص الأدوية',
           rows: combined.map(x => ({
             'رقم الصنف': x.item_number || '-',
             'اسم الدواء': x.name,
             'الكمية': x.qty,
-            'الدكتور / الجهة': x.doctor || '-',
             'الحالة': statusLabel(x.status),
             'التاريخ': x.arrivedDate || x.date || '-',
             'الموظف': x.by || '-'
@@ -3469,7 +3437,7 @@
       appConfig.flashLight = document.getElementById('prefFlashLight').checked;
       appConfig.sfdaParser = document.getElementById('prefSfdaParser').checked;
       appConfig.maintenanceMode = document.getElementById('prefMaintenanceMode').checked;
-      localStorage.setItem('ocare_app_config', JSON.stringify(appConfig));
+      safeSetStorage('ocare_app_config', appConfig);
       pushDataToFirebase('appConfig', appConfig);
       showToast('⚡ تم حفظ الخصائص');
     }
@@ -3477,12 +3445,12 @@
     function toggleEmployeeActive(i) {
       const list = cleanArray(appConfig.employees); if (!list[i]) return;
       list[i].active = list[i].active === false ? true : false;
-      appConfig.employees = list; localStorage.setItem('ocare_app_config', JSON.stringify(appConfig)); pushDataToFirebase('appConfig', appConfig); renderSettingsUI();
+      appConfig.employees = list; safeSetStorage('ocare_app_config', appConfig); pushDataToFirebase('appConfig', appConfig); renderSettingsUI();
     }
 
     function removeEmployee(i) {
       const list = cleanArray(appConfig.employees); list.splice(i, 1);
-      appConfig.employees = list; localStorage.setItem('ocare_app_config', JSON.stringify(appConfig)); pushDataToFirebase('appConfig', appConfig); renderSettingsUI();
+      appConfig.employees = list; safeSetStorage('ocare_app_config', appConfig); pushDataToFirebase('appConfig', appConfig); renderSettingsUI();
     }
 
     function addAuthorizedEmployee() {
@@ -3492,7 +3460,7 @@
       if (!em || !nm) return alert('أدخل المعرف والاسم');
       const list = cleanArray(appConfig.employees);
       list.push({ email: em, name: nm, pin, active: true });
-      appConfig.employees = list; localStorage.setItem('ocare_app_config', JSON.stringify(appConfig)); pushDataToFirebase('appConfig', appConfig);
+      appConfig.employees = list; safeSetStorage('ocare_app_config', appConfig); pushDataToFirebase('appConfig', appConfig);
       ['newEmpEmail','newEmpName','newEmpCustomPin'].forEach(id => document.getElementById(id).value = '');
       renderSettingsUI(); showToast('✅ تمت إضافة الموظف');
     }
@@ -3500,13 +3468,12 @@
     function saveSecuritySettings() {
       appConfig.adminPin = document.getElementById('setAdminPin').value.trim() || '2020';
       appConfig.empPin = document.getElementById('setEmpPin').value.trim() || '1235';
-      localStorage.setItem('ocare_app_config', JSON.stringify(appConfig));
+      safeSetStorage('ocare_app_config', appConfig);
       pushDataToFirebase('appConfig', appConfig);
       showToast('✅ تم حفظ الرموز السرية');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      updateNetworkStatusBadge();
       changeSystemTheme(localStorage.getItem('ocare_selected_theme') || appConfig.activeTheme || 'clinical-daylight', false);
       addExpiryBatchRow();
       initRealtimeFirebaseSync();
