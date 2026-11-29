@@ -363,10 +363,10 @@
     </header>
 
     <!-- مربعات الصفحات -->
-    <div class="pills-bar">
+   <div class="pills-bar">
       <button class="pill-tab active" id="tabBtn_inventory" onclick="switchTab('inventory')">📦 المخزون والبحث</button>
-      <button class="pill-tab" id="tabBtn_medShortages" onclick="switchTab('medShortages')">💊 نواقص الأدوية <span class="pill-badge" id="medShortCountPill" style="display:none;">0</span></button>
       <button class="pill-tab" id="tabBtn_pricing" onclick="switchTab('pricing')">💰 عرض السعر</button>
+      <button class="pill-tab" id="tabBtn_medShortages" onclick="switchTab('medShortages')">💊 نواقص الأدوية <span class="pill-badge" id="medShortCountPill" style="display:none;">0</span></button>
       <button class="pill-tab" id="tabBtn_expiry" onclick="switchTab('expiry')">📅 تواريخ الصلاحية</button>
       <button class="pill-tab" id="tabBtn_barcodeOrder" onclick="switchTab('barcodeOrder')">🏷️ طباعة الباركود</button>
       <button class="pill-tab" id="tabBtn_shortages" onclick="switchTab('shortages')">🏥 نواقص الفروع</button>
@@ -792,12 +792,13 @@
     <footer class="app-footer">جميع الحقوق محفوظة © 2026 | تصميم وتطوير: إرشاد</footer>
 
     <!-- شريط التنقل السفلي -->
+<!-- شريط التنقل السفلي -->
     <nav class="bottom-dock">
       <button class="dock-btn active" id="bottomNav_inventory" onclick="switchTab('inventory')"><span class="ico">📦</span><span>المخزون</span></button>
-      <button class="dock-btn" id="bottomNav_medShortages" onclick="switchTab('medShortages')"><span class="ico">💊</span><span>نواقص الأدوية</span></button>
+      <button class="dock-btn" id="bottomNav_pricing" onclick="switchTab('pricing')"><span class="ico">💰</span><span>عرض السعر</span></button>
       <div class="dock-fab" onclick="openScanner('search')"><svg width="26" height="26"><use href="#icon-laser-scanner"></use></svg></div>
-      <button class="dock-btn" id="bottomNav_statements" onclick="switchTab('statements')"><span class="ico">📋</span><span>البيانات</span></button>
-      <button class="dock-btn" id="bottomNav_reports" onclick="switchTab('reports')"><span class="ico">📊</span><span>التقارير</span></button>
+      <button class="dock-btn" id="bottomNav_shortages" onclick="switchTab('shortages')"><span class="ico">🏥</span><span>نواقص الفروع</span></button>
+      <button class="dock-btn" id="bottomNav_expiry" onclick="switchTab('expiry')"><span class="ico">📅</span><span>تواريخ الصلاحية</span></button>
     </nav>
   </div>
 
