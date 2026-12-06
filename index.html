@@ -518,9 +518,10 @@
           </div>
           <div id="stmtSearchResults" class="sub-search-dropdown"></div>
 
-          <!-- إدخال نصي أو صنف + الكمية + ملاحظة -->
+       <!-- إدخال نصي أو صنف + التاريخ + الكمية + ملاحظة -->
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;">
             <input type="text" id="stmtItemTextInp" placeholder="اسم الصنف أو البيان..." style="flex:1 1 170px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
+            <input type="text" id="stmtExpInp" placeholder="التاريخ (2026/10)" style="flex:1 1 115px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;font-weight:700;outline:none;">
             <input type="text" id="stmtNoteInp" placeholder="ملاحظة / فرع..." onkeydown="if(event.key==='Enter'){event.preventDefault();addStatementEntry();}" style="flex:1 1 120px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
             <div style="display:flex;gap:6px;align-items:center;flex:0 0 auto;">
               <input type="number" id="stmtQtyInp" min="1" value="1" placeholder="العدد" style="width:62px;padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;font-weight:800;text-align:center;outline:none;">
@@ -2960,15 +2961,19 @@
       }
     }
 
-    function selectProductForStatement(uid) {
+function selectProductForStatement(uid, autoExp = '') {
       const p = allProducts.find(x => x.uid === uid);
       if (!p) return;
-      document.getElementById('stmtItemTextInp').value = `${p.name} (${p.item_number})`;
-      document.getElementById('stmtItemTextInp').setAttribute('data-code', p.item_number || '-');
-      document.getElementById('stmtItemTextInp').setAttribute('data-barcode', p.barcode || '-');
+      const txtInp = document.getElementById('stmtItemTextInp');
+      const expInp = document.getElementById('stmtExpInp');
+      txtInp.value = `${p.name} (${p.item_number})`;
+      txtInp.setAttribute('data-code', p.item_number || '-');
+      txtInp.setAttribute('data-barcode', p.barcode || '-');
+      if (expInp && autoExp) expInp.value = autoExp;
       document.getElementById('stmtSearchResults').style.display = 'none';
       document.getElementById('stmtSearchInp').value = '';
-      document.getElementById('stmtQtyInp').focus();
+      if (expInp && !autoExp) expInp.focus();
+      else document.getElementById('stmtQtyInp').focus();
     }
 
     function addStatementEntry() {
@@ -2979,15 +2984,25 @@
       if (!topic) return alert('لا يوجد بيان مفتوح حالياً');
 
       const textInp = document.getElementById('stmtItemTextInp');
+      const expInp = document.getElementById('stmtExpInp');
       const qtyInp = document.getElementById('stmtQtyInp');
       const noteInp = document.getElementById('stmtNoteInp');
       const itemText = String((textInp && textInp.value) || '').trim();
       if (!itemText) return alert('يرجى كتابة اسم الصنف أو محتوى البيان');
 
+      const expDate = String((expInp && expInp.value) || '').trim();
       const qty = Math.max(1, parseInt((qtyInp && qtyInp.value) || '1', 10) || 1);
       const note = String((noteInp && noteInp.value) || '').trim();
-      const code = (textInp && textInp.getAttribute('data-code')) || '-';
-      const barcode = (textInp && textInp.getAttribute('data-barcode')) || '-';
+      let code = (textInp && textInp.getAttribute('data-code')) || '-';
+      let barcode = (textInp && textInp.getAttribute('data-barcode')) || '-';
+
+      if (barcode === '-' || code === '-') {
+        const matched = findProductSmart(itemText);
+        if (matched) {
+          if (code === '-') code = matched.item_number || '-';
+          if (barcode === '-') barcode = matched.barcode || '-';
+        }
+      }
 
       statementEntries.unshift({
         id: 'ste_' + Date.now(),
@@ -2996,6 +3011,7 @@
         item_number: code,
         barcode,
         itemName: itemText,
+        expDate,
         qty,
         note,
         by: currentUser ? currentUser.name : 'موظف',
@@ -3007,6 +3023,7 @@
         textInp.removeAttribute('data-code');
         textInp.removeAttribute('data-barcode');
       }
+      if (expInp) expInp.value = '';
       if (qtyInp) qtyInp.value = '1';
       if (noteInp) noteInp.value = '';
       syncStatementsData();
@@ -3052,8 +3069,10 @@
         <div class="calc-row">
           <div style="flex:1;">
             <div style="font-size:0.83rem;font-weight:900;">${escapeHtmlSafe(e.itemName)}</div>
-            <div style="font-size:0.71rem;color:var(--muted);">
+            <div style="font-size:0.71rem;color:var(--muted);margin-top:2px;">
               العدد: <strong>${e.qty}</strong>
+              ${e.barcode && e.barcode !== '-' ? ` | باركود: <strong>${escapeHtmlSafe(e.barcode)}</strong>` : ''}
+              ${e.expDate ? ` <span class="b-chip b-exp">📅 ${escapeHtmlSafe(e.expDate)}</span>` : ''}
               ${e.note ? ` | ملاحظة: <strong>${escapeHtmlSafe(e.note)}</strong>` : ''}
               | 👤 ${escapeHtmlSafe(e.by)} (${e.date})
             </div>
@@ -3062,7 +3081,6 @@
         </div>
       `).join('');
     }
-
     // --- التنبيهات ---
     function updateNotifBadge() {
       const regCount = allProducts.filter(p => p.batches && p.batches.length > 0).length;
@@ -3162,21 +3180,31 @@
           }))
         };
       }
-      if (type === 'statements') {
+if (type === 'statements') {
         const filterId = (document.getElementById('statementReportFilter') && document.getElementById('statementReportFilter').value) || 'ALL';
         const topicObj = statementTopics.find(t => t.id === filterId);
         const filteredEntries = filterId === 'ALL' ? statementEntries : statementEntries.filter(e => e.topicId === filterId);
         return {
           title: topicObj ? `بيان: ${topicObj.title}` : 'تقرير البيانات الإدارية',
-          rows: filteredEntries.map(e => ({
-            'عنوان البيان': e.topicTitle,
-            'رقم الصنف': e.item_number || '-',
-            'البيان / الصنف': e.itemName,
-            'العدد': e.qty,
-            'ملاحظة': e.note || '-',
-            'الموظف': e.by || '-',
-            'التاريخ': e.date || '-'
-          }))
+          rows: filteredEntries.map(e => {
+            const liveP = allProducts.find(p =>
+              (e.barcode && e.barcode !== '-' && (p.barcode === e.barcode || getProductAllBarcodes(p).includes(e.barcode))) ||
+              (e.item_number && e.item_number !== '-' && p.item_number === e.item_number)
+            );
+            const liveCode = (liveP && liveP.item_number) || e.item_number || '-';
+            const liveBarcode = (liveP && liveP.barcode) || (e.barcode && e.barcode !== '-' ? e.barcode : '-');
+            return {
+              'عنوان البيان': e.topicTitle,
+              'رقم الصنف': liveCode,
+              'الباركود': liveBarcode,
+              'البيان / الصنف': e.itemName,
+              'تاريخ الصلاحية': e.expDate || '-',
+              'العدد': e.qty,
+              'ملاحظة': e.note || '-',
+              'الموظف': e.by || '-',
+              'تاريخ التسجيل': e.date || '-'
+            };
+          })
         };
       }
       return { title: 'تقرير', rows: [] };
@@ -3339,8 +3367,7 @@
         else if (scannerTargetMode === 'expiry') { if (found) selectProductForExpiry(found.uid, parsed.expiryDate); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
         else if (scannerTargetMode === 'barcodeOrder') { if (found) addItemToBarcodeOrder(found.uid); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
         else if (scannerTargetMode === 'shortages') { if (found) addItemToShortages(found.uid); else showToast(`⚠️ غير موجود (${parsed.barcode})`); }
-        else if (scannerTargetMode === 'statementSearch') { if (found) selectProductForStatement(found.uid); else { document.getElementById('stmtItemTextInp').value = parsed.barcode; } }
-        else if (scannerTargetMode === 'brandSearch') {
+else if (scannerTargetMode === 'statementSearch') { if (found) selectProductForStatement(found.uid, parsed.expiryDate); else { const t = document.getElementById('stmtItemTextInp'); t.value = parsed.barcode; t.setAttribute('data-barcode', parsed.barcode); if (parsed.expiryDate) document.getElementById('stmtExpInp').value = parsed.expiryDate; } }        else if (scannerTargetMode === 'brandSearch') {
           if (found) { document.getElementById('brandSearchInp').value = String(found.name || '').split(/\s+/)[0]; renderBrandsGrid(); }
           else showToast(`⚠️ غير موجود (${parsed.barcode})`);
         }
