@@ -580,6 +580,7 @@
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('medShortages')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('medShortages')">PDF</button></div>
           </div>
           <div class="rep-box">
+<div class="rep-box">
             <h4>6️⃣ البيانات الإدارية</h4>
             <select id="statementReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
               <option value="ALL">جميع البيانات المفتوحة</option>
@@ -587,7 +588,23 @@
             <button class="btn-sub" onclick="openReportPreview('statements')">👁️ معاينة</button>
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('statements')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('statements')">PDF</button></div>
           </div>
+          <div class="rep-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+              <h4>7️⃣ الفروقات والتعديلات</h4>
+              <button type="button" class="admin-export-btns" onclick="clearChangesReportList()" title="تفريغ السجل" style="border:none;background:rgba(239,68,68,0.14);color:#DC2626;padding:2px 6px;border-radius:6px;font-size:0.68rem;cursor:pointer;">🗑️</button>
+            </div>
+            <select id="changesReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
+              <option value="ALL">الكل (جميع الفروقات)</option>
+              <option value="تعديل سعر">💰 تعديلات الأسعار</option>
+              <option value="تعديل رقم صنف">🔢 تعديل أرقام الأصناف</option>
+              <option value="صنف جديد">🆕 الأصناف الجديدة</option>
+              <option value="OTHER">🏷️ الفئات والباركود والأسماء</option>
+            </select>
+            <button class="btn-sub" onclick="openReportPreview('changes')">👁️ معاينة</button>
+            <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('changes')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('changes')">PDF</button></div>
+          </div>
         </div>
+        <div class="bento-head"><h3>8️⃣ العلامات التجارية (الشركات)</h3></div>
         <div class="bento-head"><h3>7️⃣ العلامات التجارية (الشركات)</h3></div>
         <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
           <input type="text" id="brandSearchInp" placeholder="ابحث عن شركة (بيبي جوي، جرجنز، بيجن)..." oninput="renderBrandsGrid()" style="flex:1;padding:9px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);outline:none;">
@@ -906,6 +923,40 @@
     let statementTopics = safeGetStorage('ocare_statement_topics', []);
     let statementEntries = safeGetStorage('ocare_statement_entries', []);
     let auditLogs = safeGetStorage('ocare_audit_logs', []);
+    let changesReportList = safeGetStorage('ocare_changes_report', []);
+
+    function recordChangeEntries(entries) {
+      if (!Array.isArray(entries) || !entries.length) return;
+      const nowDate = new Date().toLocaleDateString('ar-SA');
+      const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      const actor = currentUser ? currentUser.name : 'المطور';
+      const stamped = entries.map((e, i) => ({
+        id: 'chg_' + Date.now() + '_' + i,
+        type: e.type || 'تعديل بيانات',
+        item_number: String(e.item_number || '-'),
+        barcode: String(e.barcode || '-'),
+        name: String(e.name || '-'),
+        field: String(e.field || '-'),
+        oldVal: e.oldVal !== undefined && e.oldVal !== '' ? String(e.oldVal) : '-',
+        newVal: e.newVal !== undefined && e.newVal !== '' ? String(e.newVal) : '-',
+        source: e.source || 'تحديث النظام',
+        by: actor,
+        date: nowDate,
+        time: nowTime
+      }));
+      changesReportList = [...stamped, ...changesReportList].slice(0, 2000);
+      safeSetStorage('ocare_changes_report', changesReportList);
+      pushDataToFirebase('changesReportList', changesReportList);
+    }
+
+    function clearChangesReportList() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      if (!confirm('هل تريد مسح سجل الفروقات والتعديلات السابق؟')) return;
+      changesReportList = [];
+      safeSetStorage('ocare_changes_report', []);
+      pushDataToFirebase('changesReportList', []);
+      showToast('🗑️ تم تفريغ سجل الفروقات');
+    }
     let offlinePendingKeys = safeGetStorage('ocare_offline_pending_keys', []);
 
     let scannerInstance = null, scannerTargetMode = 'search', torchEnabled = false, activeBrandName = '';
@@ -941,6 +992,7 @@
       if (key === 'statementTopics') return statementTopics;
       if (key === 'statementEntries') return statementEntries;
       if (key === 'auditLogs') return auditLogs;
+      if (key === 'changesReportList') return changesReportList;
       return null;
     }
 
@@ -1282,6 +1334,10 @@
         if (data.auditLogs && !pendingSet.has('auditLogs')) {
           auditLogs = cleanArray(data.auditLogs);
           safeSetStorage('ocare_audit_logs', auditLogs);
+        }
+        if (data.changesReportList && !pendingSet.has('changesReportList')) {
+          changesReportList = cleanArray(data.changesReportList);
+          safeSetStorage('ocare_changes_report', changesReportList);
         }
 
         renderInventory();
@@ -1630,7 +1686,7 @@
       renderMasterBarcodes();
     }
 
-    function saveMasterItemChanges() {
+ function saveMasterItemChanges() {
       if (!currentUser || currentUser.role !== 'admin') return alert('⛔ هذه الصلاحية للمشرف/المطور فقط');
       if (!activeMasterItem) return alert('اختر صنفاً أولاً');
       const newItemNumber = document.getElementById('mdItemCodeInput').value.trim();
@@ -1643,12 +1699,73 @@
       if (!newName) return alert('يرجى إدخال اسم الصنف');
       if (!activeMasterBarcodes.length) return alert('يرجى إضافة باركود واحد على الأقل');
 
+      // رصد الفروقات قبل الحفظ لتوثيقها في تقرير الفروقات والتعديلات
+      const oldCode = String(activeMasterItem.item_number || '').trim();
+      const oldName = String(activeMasterItem.name || '').trim();
+      const oldNameEn = String(activeMasterItem.name_en || '').trim();
+      const oldPrice = Number(activeMasterItem.price || 0);
+      const oldCat = String(activeMasterItem.fia || '').trim();
+      const oldBarcodes = getProductAllBarcodes(activeMasterItem);
+      const primaryBc = activeMasterBarcodes[0] || '-';
+      const diffs = [];
+
+      if (oldCode !== newItemNumber) {
+        diffs.push({ type: 'تعديل رقم صنف', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'رقم الصنف', oldVal: oldCode, newVal: newItemNumber, source: 'البيانات الأساسية' });
+      }
+      if (Math.abs(oldPrice - newPrice) > 0.009) {
+        diffs.push({ type: 'تعديل سعر', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'السعر', oldVal: oldPrice.toFixed(2), newVal: newPrice.toFixed(2), source: 'البيانات الأساسية' });
+      }
+      if (oldName !== newName) {
+        diffs.push({ type: 'تعديل بيانات', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'اسم الصنف', oldVal: oldName, newVal: newName, source: 'البيانات الأساسية' });
+      }
+      if (oldNameEn !== newNameEn) {
+        diffs.push({ type: 'تعديل بيانات', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'الاسم الإنجليزي', oldVal: oldNameEn || '-', newVal: newNameEn || '-', source: 'البيانات الأساسية' });
+      }
+      if (oldCat !== newCat) {
+        diffs.push({ type: 'تعديل فئة', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'الفئة', oldVal: oldCat || '-', newVal: newCat, source: 'البيانات الأساسية' });
+      }
+      if (oldBarcodes.join(',') !== activeMasterBarcodes.join(',')) {
+        diffs.push({ type: 'تعديل باركود', item_number: newItemNumber, barcode: primaryBc, name: newName, field: 'الباركود', oldVal: oldBarcodes.join(' , ') || '-', newVal: activeMasterBarcodes.join(' , '), source: 'البيانات الأساسية' });
+      }
+
       const oldKey = getMasterEditKey(activeMasterItem);
       const newKey = String(newItemNumber).replace(/[.#$\[\]\/]/g, '_');
       if (oldKey && oldKey !== newKey && masterEdits[oldKey]) {
         delete masterEdits[oldKey];
       }
 
+      masterEdits[newKey] = {
+        item_number: newItemNumber,
+        name: newName,
+        name_en: newNameEn,
+        price: newPrice,
+        fia: newCat,
+        barcodes: [...activeMasterBarcodes].slice(0, 7),
+        updatedAt: Date.now(),
+        updatedBy: currentUser.name
+      };
+
+      activeMasterItem.item_number = newItemNumber;
+      const baseMatch = baseExcelProducts.find(x => x.uid === activeMasterItem.uid);
+      if (baseMatch) baseMatch.item_number = newItemNumber;
+      const customMatch = customCloudProducts.find(x => x.uid === activeMasterItem.uid);
+      if (customMatch) {
+        customMatch.item_number = newItemNumber;
+        safeSetStorage('ocare_custom_products', customCloudProducts);
+        pushDataToFirebase('customProducts', customCloudProducts);
+      }
+
+      if (diffs.length) recordChangeEntries(diffs);
+      safeSetStorage('ocare_master_edits', masterEdits);
+      pushDataToFirebase('masterEdits', masterEdits);
+      logAuditAction(`تعديل البيانات الأساسية (${newName} | رقم: ${newItemNumber})`);
+      rebuildAllProductsList();
+      renderInventory();
+      renderPriceCalc();
+      renderBarcodeOrders();
+      renderShortages();
+      showToast('✅ تم حفظ التعديلات وتوثيق الفروقات في التقارير');
+    }
       masterEdits[newKey] = {
         item_number: newItemNumber,
         name: newName,
@@ -1761,20 +1878,20 @@
       return String(v ?? '').replace(/\.0$/, '').replace(/\.$/, '').trim();
     }
 
-    function parseSmartIcpSheet(wb, slot) {
+function parseSmartIcpSheet(wb, slot) {
       const sheet = wb.Sheets[wb.SheetNames[0]];
       const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
       if (!matrix || !matrix.length) return { records: [], layoutLabel: '' };
 
-      const headerKeywords = ['رقم الصنف', 'كود الصنف', 'رمز الصنف', 'اسم الصنف', 'بالضريبة', 'بدون ضريبه', 'بدون ضريبة', 'سعر', 'باركود', 'الفئة', 'القسم', 'رقم المرجع', 'item', 'code', 'price', 'barcode', 'name'];
+      const headerKeywords = ['رقم الصنف', 'كود الصنف', 'رمز الصنف', 'اسم الصنف', 'بالضريبة', 'بدون ضريبه', 'بدون ضريبة', 'سعر', 'باركود', 'الفئة', 'القسم', 'رقم المرجع', 'item no', 'item name', 'item code', 's no', 'category', 'gtin', 'price', 'barcode'];
       let headerRowIdx = 0;
       let bestScore = 0;
 
-      for (let r = 0; r < Math.min(matrix.length, 15); r++) {
+      for (let r = 0; r < Math.min(matrix.length, 30); r++) {
         const rowCells = (matrix[r] || []).map(c => String(c || '').trim().toLowerCase());
         let score = 0;
         rowCells.forEach(cell => {
-          if (cell && headerKeywords.some(kw => cell.includes(kw))) score++;
+          if (cell && headerKeywords.some(kw => cell === kw || cell.includes(kw))) score++;
         });
         if (score > bestScore) {
           bestScore = score;
@@ -1783,7 +1900,7 @@
       }
 
       const rawHeaders = (matrix[headerRowIdx] || []).map((h, i) => String(h || '').trim() || `col_${i}`);
-      const sampleRows = matrix.slice(headerRowIdx + 1, headerRowIdx + 15).filter(r => r && r.some(v => String(v || '').trim() !== ''));
+      const sampleRows = matrix.slice(headerRowIdx + 1, headerRowIdx + 30).filter(r => r && r.some(v => String(v || '').trim() !== ''));
 
       const isShiftedIcpPrice = sampleRows.length > 0 && sampleRows.some(r =>
         r.length >= 7 &&
@@ -1806,7 +1923,7 @@
         for (let r = headerRowIdx + 1; r < matrix.length; r++) {
           const row = matrix[r] || [];
           const joined = row.map(x => String(x || '')).join(' ');
-          if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('DESKTOP-')) continue;
+          if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('Page No') || joined.includes('DESKTOP-')) continue;
           const code = cleanIcpCode(row[6]);
           const name = String(row[5] || '').trim();
           const bc = cleanIcpCode(row[3]);
@@ -1826,7 +1943,7 @@
         for (let r = headerRowIdx + 1; r < matrix.length; r++) {
           const row = matrix[r] || [];
           const joined = row.map(x => String(x || '')).join(' ');
-          if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('DESKTOP-')) continue;
+          if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('Page No') || joined.includes('DESKTOP-')) continue;
           const code = cleanIcpCode(row[5]) || cleanIcpCode(row[0]);
           const name = String(row[4] || '').trim();
           const fia = String(row[2] || '').trim();
@@ -1840,12 +1957,16 @@
         return { records, layoutLabel: 'تقرير الفئات ICP' };
       }
 
-      if (slot === 'english' && sampleRows.length > 0) {
-        const codeHeaderIdx = rawHeaders.findIndex(h => h.includes('رقم الصنف') || h.toLowerCase().includes('item code'));
-        const headerLooksShifted = codeHeaderIdx >= 0 && sampleRows.every(r => !/^\d+$/.test(cleanIcpCode(r[codeHeaderIdx])));
-        if (headerLooksShifted) {
-          let bestCodeCol = -1, bestEnCol = -1, bestCodeHits = 0, bestEnHits = 0;
-          const maxCols = Math.max(...sampleRows.map(r => r.length));
+      // معالجة مخصصة لملف الأسماء الإنجليزية (بما فيها صيغة ICP ذات الصفوف الفارغة و Item No / Item Name)
+      if (slot === 'english') {
+        const lowerHeaders = rawHeaders.map(h => h.toLowerCase());
+        let codeCol = lowerHeaders.findIndex(h => ['item no', 'item code', 'item number', 'رقم الصنف', 'كود الصنف', 'code', 'sku'].includes(h) || h.includes('item no') || h.includes('رقم الصنف'));
+        let enCol = lowerHeaders.findIndex(h => ['item name en', 'english name', 'name en', 'الاسم الانجليزي', 'الاسم بالإنجليزية', 'item name'].includes(h) || (h.includes('name') && !h.includes('branch') && !h.includes('store')));
+
+        const codeColValid = codeCol >= 0 && sampleRows.some(r => /^\d+$/.test(cleanIcpCode(r[codeCol])));
+        if (!codeColValid || enCol < 0) {
+          let bestCodeHits = 0, bestEnHits = 0;
+          const maxCols = sampleRows.length ? Math.max(...sampleRows.map(r => r.length)) : 0;
           for (let c = 0; c < maxCols; c++) {
             let codeHits = 0, enHits = 0;
             sampleRows.forEach(r => {
@@ -1853,29 +1974,33 @@
               if (/^\d{4,}$/.test(val)) codeHits++;
               if (/[a-zA-Z]{3,}/.test(val) && !val.includes('@') && !val.includes('DESKTOP')) enHits++;
             });
-            if (codeHits > bestCodeHits) { bestCodeHits = codeHits; bestCodeCol = c; }
-            if (enHits > bestEnHits) { bestEnHits = enHits; bestEnCol = c; }
+            if (codeHits > bestCodeHits) { bestCodeHits = codeHits; codeCol = c; }
+            if (enHits > bestEnHits) { bestEnHits = enHits; enCol = c; }
           }
-          if (bestCodeCol >= 0 && bestEnCol >= 0 && bestCodeCol !== bestEnCol) {
-            for (let r = headerRowIdx + 1; r < matrix.length; r++) {
-              const row = matrix[r] || [];
-              const joined = row.map(x => String(x || '')).join(' ');
-              if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('DESKTOP-')) continue;
-              const code = cleanIcpCode(row[bestCodeCol]);
-              const enName = String(row[bestEnCol] || '').trim();
-              if (code && /^\d+$/.test(code) && enName && /[a-zA-Z]/.test(enName)) {
-                records.push({ 'رقم الصنف': code, 'Item Name En': enName });
-              }
-            }
-            return { records, layoutLabel: 'تقرير الأسماء الإنجليزية ICP' };
+        }
+
+        if (codeCol >= 0 && enCol >= 0 && codeCol !== enCol) {
+          const uniqMap = new Map();
+          for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+            const row = matrix[r] || [];
+            if (!row.length) continue;
+            const code = cleanIcpCode(row[codeCol]);
+            if (!code || !/^\d+$/.test(code)) continue;
+            const enName = String(row[enCol] || '').replace(/\s+/g, ' ').trim();
+            if (!enName || !/[a-zA-Z]/.test(enName) || enName.includes('DESKTOP-')) continue;
+            if (!uniqMap.has(code)) uniqMap.set(code, enName);
           }
+          uniqMap.forEach((enName, code) => {
+            records.push({ 'رقم الصنف': code, 'Item Name En': enName });
+          });
+          return { records, layoutLabel: 'تقرير الأسماء الإنجليزية ICP' };
         }
       }
 
       for (let r = headerRowIdx + 1; r < matrix.length; r++) {
         const rowArr = matrix[r] || [];
         const joined = rowArr.map(x => String(x || '')).join(' ');
-        if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('DESKTOP-')) continue;
+        if (!joined.trim() || joined.includes('صفحة رقم') || joined.includes('Page No') || joined.includes('DESKTOP-')) continue;
         const obj = {};
         rawHeaders.forEach((h, i) => {
           obj[h] = rowArr[i] !== undefined ? rowArr[i] : '';
@@ -1966,6 +2091,8 @@
       reader.readAsArrayBuffer(file);
     }
 
+let pendingIcpChangeLogs = [];
+
     function previewIcpWeeklyMerge() {
       const allUploadedRows = [
         ...(icpThreeBuffers.price || []),
@@ -1979,6 +2106,7 @@
       const existingByCode = new Map(allProducts.map(p => [String(p.item_number || '').replace(/\.0$/, '').trim(), p]));
       const incoming = new Map();
       pendingIcpEnglishMap = {};
+      pendingIcpChangeLogs = [];
       let detectedPriceCol = icpSlotLayouts.price || '';
 
       allUploadedRows.forEach(r => {
@@ -2025,7 +2153,7 @@
 
         const cur = incoming.get(code) || { item_number: code, barcodes: [] };
         if (name && !/^\d+$/.test(name)) cur.name = name;
-        if (nameEn && !/^\d+$/.test(nameEn)) {
+        if (nameEn && !/^\d+$/.test(nameEn) && /[a-zA-Z]/.test(nameEn)) {
           cur.name_en = nameEn;
           pendingIcpEnglishMap[code] = nameEn;
         }
@@ -2041,7 +2169,7 @@
       }
 
       pendingIcpDeltas = {};
-      let newCnt = 0, priceCnt = 0, fiaCnt = 0, protectedCnt = 0;
+      let newCnt = 0, priceCnt = 0, fiaCnt = 0, enCnt = 0, protectedCnt = 0;
       const lines = [];
 
       incoming.forEach((inc, code) => {
@@ -2054,15 +2182,26 @@
 
           newCnt++;
           const mKey = code.replace(/[.#$\[\]\/]/g, '_');
+          const bcArr = (inc.barcodes && inc.barcodes.length) ? inc.barcodes : [code];
           pendingIcpDeltas[mKey] = {
             item_number: code,
             name: validNewName,
             name_en: inc.name_en || '',
             price: inc.price || 0,
             fia: inc.fia || 'مورد عام',
-            barcodes: (inc.barcodes && inc.barcodes.length) ? inc.barcodes : [code],
+            barcodes: bcArr,
             isNew: true
           };
+          pendingIcpChangeLogs.push({
+            type: 'صنف جديد',
+            item_number: code,
+            barcode: bcArr[0] || '-',
+            name: validNewName,
+            field: 'إضافة صنف',
+            oldVal: '-',
+            newVal: `${Number(inc.price || 0).toFixed(2)} ر.س`,
+            source: 'تحديث ICP'
+          });
           lines.push(`🆕 <b>جديد:</b> ${escapeHtmlSafe(validNewName)} (${pendingIcpDeltas[mKey].price} ر.س)`);
         } else {
           const realItemCode = String(old.item_number || code).trim();
@@ -2079,12 +2218,32 @@
           if (inc.barcodes && inc.barcodes.length) {
             const mergedBc = [...new Set([...patch.barcodes, ...inc.barcodes])].slice(0, 7);
             if (mergedBc.length > patch.barcodes.length) {
+              pendingIcpChangeLogs.push({
+                type: 'تعديل باركود',
+                item_number: realItemCode,
+                barcode: mergedBc[0] || '-',
+                name: old.name,
+                field: 'باركود إضافي',
+                oldVal: patch.barcodes.join(' , ') || '-',
+                newVal: mergedBc.join(' , '),
+                source: 'تحديث ICP'
+              });
               patch.barcodes = mergedBc;
               changed = true;
             }
           }
 
           if (inc.fia && inc.fia !== old.fia) {
+            pendingIcpChangeLogs.push({
+              type: 'تعديل فئة',
+              item_number: realItemCode,
+              barcode: patch.barcodes[0] || '-',
+              name: old.name,
+              field: 'الفئة',
+              oldVal: old.fia || '-',
+              newVal: inc.fia,
+              source: 'تحديث ICP'
+            });
             patch.fia = inc.fia;
             fiaCnt++;
             changed = true;
@@ -2095,13 +2254,26 @@
               protectedCnt++;
             } else {
               priceCnt++;
+              pendingIcpChangeLogs.push({
+                type: 'تعديل سعر',
+                item_number: realItemCode,
+                barcode: patch.barcodes[0] || '-',
+                name: old.name,
+                field: 'السعر',
+                oldVal: Number(old.price || 0).toFixed(2),
+                newVal: Number(inc.price).toFixed(2),
+                source: 'تحديث ICP'
+              });
               patch.price = inc.price;
               changed = true;
               lines.push(`💰 <b>تحديث سعر:</b> ${escapeHtmlSafe(old.name)} (${old.price} ← ${inc.price})`);
             }
           }
 
-          if (inc.name_en && inc.name_en !== old.name_en) changed = true;
+          if (inc.name_en && inc.name_en !== old.name_en) {
+            enCnt++;
+            changed = true;
+          }
           if (changed) {
             const mKey = realItemCode.replace(/[.#$\[\]\/]/g, '_');
             pendingIcpDeltas[mKey] = patch;
@@ -2112,12 +2284,57 @@
       document.getElementById('icpDeltaPreviewBox').style.display = 'block';
       const colInfo = detectedPriceCol ? `<div style="font-size:0.7rem;color:var(--primary-dark);margin-top:2px;">المصدر المقروء: [${escapeHtmlSafe(detectedPriceCol)}]</div>` : '';
       document.getElementById('icpDeltaSummary').innerHTML =
-        `ملخص الفروقات (من ${incoming.size} صنف): 🆕 ${newCnt} جديد | 💰 ${priceCnt} تعديل سعر | 🏷️ ${fiaCnt} فئة | 🛡️ ${protectedCnt} محمي${colInfo}`;
+        `ملخص الفروقات (من ${incoming.size} صنف): 🆕 ${newCnt} جديد | 💰 ${priceCnt} سعر | 🏷️ ${fiaCnt} فئة | 🌐 ${enCnt} إنجليزي | 🛡️ ${protectedCnt} محمي${colInfo}`;
       const moreCount = lines.length > 80 ? `<div style="margin-top:6px;font-weight:800;color:var(--primary-dark);">... وعدد ${lines.length - 80} تعديل إضافي سيُعتمد بالكامل</div>` : '';
       document.getElementById('icpDeltaDetails').innerHTML =
-        lines.length ? (lines.slice(0, 80).join('<br>') + moreCount) : 'البيانات محدثة ولا توجد فروقات أسعار جديدة.';
+        lines.length ? (lines.slice(0, 80).join('<br>') + moreCount) : (enCnt > 0 ? `✅ تم التعرف على ${enCnt} اسم إنجليزي جاهز للاعتماد والربط.` : 'البيانات محدثة ولا توجد فروقات أسعار جديدة.');
     }
 
+    function applyAndSyncIcpDeltas() {
+      const nowTs = Date.now();
+      let addedNew = 0;
+      Object.entries(pendingIcpDeltas).forEach(([k, val]) => {
+        if (val.isNew) {
+          addedNew++;
+          customCloudProducts.unshift({
+            uid: 'cp_' + nowTs + '_' + addedNew,
+            item_number: val.item_number,
+            barcode: val.barcodes[0] || val.item_number,
+            barcodes: val.barcodes,
+            name: val.name,
+            name_en: val.name_en,
+            fia: val.fia,
+            price: val.price,
+            image: '',
+            batches: []
+          });
+        } else {
+          masterEdits[k] = { ...val, updatedAt: nowTs, updatedBy: currentUser ? currentUser.name : 'المطور' };
+        }
+      });
+
+      if (pendingIcpChangeLogs.length > 0) {
+        recordChangeEntries(pendingIcpChangeLogs);
+        pendingIcpChangeLogs = [];
+      }
+
+      if (Object.keys(pendingIcpEnglishMap).length > 0) {
+        englishNamesMap = { ...englishNamesMap, ...pendingIcpEnglishMap };
+        safeSetStorage('ocare_english_names_map', englishNamesMap);
+        pushDataToFirebase('englishNamesMap', englishNamesMap);
+      }
+      if (addedNew > 0) {
+        safeSetStorage('ocare_custom_products', customCloudProducts);
+        pushDataToFirebase('customProducts', customCloudProducts);
+      }
+      safeSetStorage('ocare_master_edits', masterEdits);
+      pushDataToFirebase('masterEdits', masterEdits);
+      logAuditAction(`اعتماد تحديث ICP الأسبوعي (${Object.keys(pendingIcpDeltas).length} فرق)`);
+      rebuildAllProductsList();
+      renderInventory();
+      document.getElementById('icpDeltaPreviewBox').style.display = 'none';
+      showToast('✅ تمت المزامنة وتوثيق الفروقات في قائمة التقارير');
+    }
     function applyAndSyncIcpDeltas() {
       const nowTs = Date.now();
       let addedNew = 0;
@@ -3207,6 +3424,37 @@ if (type === 'statements') {
           })
         };
       }
+      'تاريخ التسجيل': e.date || '-'
+            };
+          })
+        };
+      }
+      if (type === 'changes') {
+        const fType = (document.getElementById('changesReportFilter') && document.getElementById('changesReportFilter').value) || 'ALL';
+        const filtered = changesReportList.filter(c => {
+          if (fType === 'ALL') return true;
+          if (fType === 'OTHER') return !['تعديل سعر', 'تعديل رقم صنف', 'صنف جديد'].includes(c.type);
+          return c.type === fType;
+        });
+        const label = fType === 'ALL' ? 'تقرير الفروقات والتعديلات (الكل)' : `تقرير الفروقات - ${fType === 'OTHER' ? 'الفئات والباركود والأسماء' : fType}`;
+        return {
+          title: label,
+          rows: filtered.map(c => ({
+            'التاريخ': c.date || '-',
+            'الوقت': c.time || '-',
+            'نوع التغيير': c.type || '-',
+            'رقم الصنف': c.item_number || '-',
+            'الباركود': c.barcode || '-',
+            'اسم الصنف': c.name || '-',
+            'الحقل': c.field || '-',
+            'القيمة السابقة': c.oldVal ?? '-',
+            'القيمة الجديدة': c.newVal ?? '-',
+            'المصدر': c.source || '-',
+            'بواسطة': c.by || '-'
+          }))
+        };
+      }
+
       return { title: 'تقرير', rows: [] };
     }
 
