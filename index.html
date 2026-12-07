@@ -64,7 +64,7 @@
 
     * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo','Segoe UI',Tahoma,sans-serif; -webkit-tap-highlight-color:transparent; }
     body { background:var(--bg); color:var(--text); display:block; min-height:100vh; }
-    .app-shell { width:100%; max-width:480px; min-height:100vh; margin:0 auto; background:var(--shell); position:relative; padding-bottom:96px; box-shadow:0 0 40px rgba(15,23,42,0.1); display:flex; flex-direction:column; overflow-x:hidden; }
+    .app-shell { width:100%; max-width:480px; min-height:100vh; margin:0 auto; background:var(--shell); position:relative; padding-bottom:92px; box-shadow:0 0 40px rgba(15,23,42,0.1); display:flex; flex-direction:column; overflow-x:hidden; }
     #scanFlashOverlay { position:fixed; inset:0; background:rgba(16,185,129,0.42); z-index:100001; pointer-events:none; opacity:0; transition:opacity 0.18s; }
     #scanFlashOverlay.flash { opacity:1; }
 
@@ -208,11 +208,11 @@
     .app-footer { text-align:center; font-size:0.72rem; font-weight:700; color:var(--muted); padding:14px 10px 6px; margin-top:auto; }
 
     /* الشريط السفلي (متمركز بدقة) */
-    nav.bottom-dock { position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto; background:#FFFFFF; border-top:1px solid #E2E8F0; display:grid; grid-template-columns:1fr 1fr 64px 1fr 1fr; justify-items:center; align-items:center; padding:7px 4px 12px; box-shadow:0 -4px 20px rgba(15,23,42,0.06); z-index:900; }
-    .dock-btn { width:100%; border:none; background:transparent; color:#64748B; font-size:0.63rem; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; white-space:nowrap; }
+    nav.bottom-dock { position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto; background:#FFFFFF; border-top:1px solid #E2E8F0; display:grid; grid-template-columns:1fr 1fr 64px 1fr 1fr; justify-items:center; align-items:center; padding:6px 4px 8px; box-shadow:0 -4px 20px rgba(15,23,42,0.06); z-index:900; }
+    .dock-btn { width:100%; border:none; background:transparent; color:#64748B; font-size:0.63rem; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; white-space:nowrap; }
     .dock-btn.active { color:#0D9488; }
-    .dock-btn span.ico { font-size:1.15rem; }
-    .dock-fab { position:relative; top:-15px; width:54px; height:54px; border-radius:18px; background:#0D9488; color:#FFFFFF; border:4px solid #F1F5F9; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(13,148,136,0.35); }
+    .dock-btn span.ico { font-size:1.12rem; line-height:1.1; }
+    .dock-fab { position:relative; top:-14px; width:52px; height:52px; border-radius:18px; background:#0D9488; color:#FFFFFF; border:4px solid #F1F5F9; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(13,148,136,0.35); }
 
     /* النوافذ المنبثقة */
     #previewModal, #scannerModal, #addCustomProductModal, #qrZoomModal, #alertsModal { position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px; }
@@ -226,7 +226,7 @@
 
     /* ================= 7. تخطيط الكمبيوتر والشاشات الكبيرة (ملء الشاشة) ================= */
     @media (min-width: 768px) {
-      .app-shell { max-width:100%; box-shadow:none; padding-bottom:92px; }
+      .app-shell { max-width:100%; box-shadow:none; padding-bottom:86px; }
       .top-white-nav, .header-search-wrap, .pills-bar, .greeting-display-bar {
         max-width:1380px; margin-left:auto; margin-right:auto; width:100%;
       }
@@ -240,8 +240,8 @@
       .rep-grid { grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
       .brands-grid { grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
       .theme-grid { grid-template-columns:repeat(5, 1fr); }
-      nav.bottom-dock { max-width:100%; padding:8px 24px 12px; }
-      .dock-btn { font-size:0.75rem; }
+      nav.bottom-dock { max-width:100%; padding:6px 24px 8px; }
+      .dock-btn { font-size:0.74rem; }
       #previewModal .modal-box { max-width:860px; }
     }
   </style>
@@ -314,7 +314,8 @@
       <div class="header-search-wrap">
         <div class="laser-bar">
           <button class="laser-btn" onclick="openScanner('search')" title="ماسح الباركود الليزري"><svg width="22" height="22"><use href="#icon-laser-scanner"></use></svg></button>
-<input type="text" id="mainSearch" placeholder="ابحث عن صنف..." oninput="debouncedRenderInventory()">          <button id="clearMainSearchBtn" onclick="document.getElementById('mainSearch').value='';renderInventory();" style="display:none;border:none;background:#E2E8F0;color:#475569;width:22px;height:22px;border-radius:50%;font-size:0.72rem;font-weight:900;cursor:pointer;">✕</button>
+          <input type="text" id="mainSearch" placeholder="ابحث عن صنف..." oninput="debouncedRenderInventory()">
+          <button id="clearMainSearchBtn" onclick="document.getElementById('mainSearch').value='';renderInventory();" style="display:none;border:none;background:#E2E8F0;color:#475569;width:22px;height:22px;border-radius:50%;font-size:0.72rem;font-weight:900;cursor:pointer;">✕</button>
           <span style="color:#64748B;">🔍</span>
         </div>
       </div>
@@ -336,17 +337,32 @@
 
     <!-- 1. المخزون والبحث -->
     <div id="view_inventory">
-      <div class="inv-stack" id="inventoryList"></div>
+      <div class="inv-stack" id="inventoryList">
+        <div class="bento-card" style="text-align:center;color:var(--muted);font-weight:800;">⏳ جاري تحميل أصناف المخزون...</div>
+      </div>
     </div>
 
-    <!-- 2. نواقص الأدوية -->
+    <!-- 2. نواقص الأدوية (4 مجموعات مثل طباعة الباركود) -->
     <div id="view_medShortages" style="display:none;">
       <div class="bento-card">
         <div class="bento-head">
           <h3>💊 نواقص الأدوية</h3>
-          <button class="btn-add-p" onclick="openScanner('medShortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="b-chip b-exp" id="medShortGroupCountBadge">0 صنف</span>
+            <button class="btn-add-p" onclick="openScanner('medShortages')"><svg width="16" height="16" style="vertical-align:middle;"><use href="#icon-laser-scanner"></use></svg> مسح</button>
+          </div>
         </div>
-        <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">ابحث عن دواء من المخزون أو اكتب اسم أي دواء غير مسجل لدينا يدوياً:</p>
+
+        <div style="margin-bottom:10px;">
+          <select id="medShortGroupSelect" onchange="renderMedShortages()" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid var(--primary);background:var(--light);color:var(--text);font-weight:900;outline:none;">
+            <option value="مجموعة 1">المجموعة النشطة: مجموعة 1</option>
+            <option value="مجموعة 2">المجموعة النشطة: مجموعة 2</option>
+            <option value="مجموعة 3">المجموعة النشطة: مجموعة 3</option>
+            <option value="مجموعة 4">المجموعة النشطة: مجموعة 4</option>
+          </select>
+        </div>
+
+        <p style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">ابحث عن دواء من المخزون أو اكتب اسم أي دواء غير مسجل لدينا يدوياً:</p>
 
         <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
           <input type="text" id="medShortSearchInp" placeholder="ابحث في المخزون لإضافة دواء..." oninput="searchForSubModule('medShortages', this.value)" style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);outline:none;">
@@ -474,7 +490,6 @@
           </div>
           <div id="stmtSearchResults" class="sub-search-dropdown"></div>
 
-          <!-- إدخال نصي أو صنف + التاريخ + الكمية + ملاحظة -->
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;">
             <input type="text" id="stmtItemTextInp" placeholder="اسم الصنف أو البيان..." style="flex:1 1 170px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;outline:none;">
             <input type="text" id="stmtExpInp" placeholder="التاريخ (2026/10)" style="flex:1 1 115px;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-alt);color:var(--text);font-size:0.78rem;font-weight:700;outline:none;">
@@ -528,9 +543,17 @@
           <div class="rep-box">
             <h4>5️⃣ نواقص الأدوية</h4>
             <select id="medShortReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
-              <option value="ALL">الكل (الحالية + التي وصلت)</option>
-              <option value="ACTIVE">قيد المتابعة والطلب</option>
-              <option value="ARRIVED">تم الوصول (المؤرشفة)</option>
+              <option value="ALL">الكل (جميع الحالات)</option>
+              <option value="WAITING">⏳ بانتظار الطلب</option>
+              <option value="ORDERED">🚚 تم الطلب</option>
+              <option value="ARRIVED">✅ تم الوصول</option>
+            </select>
+            <select id="medShortReportGroupFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.71rem;font-weight:700;">
+              <option value="ALL">جميع المجموعات (1 - 4)</option>
+              <option value="مجموعة 1">مجموعة 1</option>
+              <option value="مجموعة 2">مجموعة 2</option>
+              <option value="مجموعة 3">مجموعة 3</option>
+              <option value="مجموعة 4">مجموعة 4</option>
             </select>
             <button class="btn-sub" onclick="openReportPreview('medShortages')">👁️ معاينة</button>
             <div class="admin-export-btns" style="display:flex;gap:5px;"><button class="btn-add-p" style="flex:1;background:#10B981;" onclick="exportReportExcel('medShortages')">Excel</button><button class="btn-add-p" style="flex:1;background:#EF4444;color:#fff;" onclick="exportReportPDF('medShortages')">PDF</button></div>
@@ -862,7 +885,7 @@
       ]
     };
 
-    let currentUser = null, baseExcelProducts = [], allProducts = [];
+    let currentUser = null, baseExcelProducts = [], allProducts = [], inventoryLoadedOnce = false;
     let customCloudProducts = safeGetStorage('ocare_custom_products', []);
     let storeImagesMap = safeGetStorage('ocare_store_images_map', {});
     let englishNamesMap = safeGetStorage('ocare_english_names_map', {});
@@ -881,6 +904,7 @@
     let scannerInstance = null, scannerTargetMode = 'search', torchEnabled = false, activeBrandName = '';
     let activeMasterItem = null, activeMasterBarcodes = [];
     let currentZoomLevel = 2, activeCurrentTab = 'inventory';
+    let invSearchTimer = null, qrObserver = null;
 
     const DEFAULT_EXCLUDED_PRICES = ['بيبي جوي', 'سنسوداين', 'ديوركس', '10290012', '1016122'];
     let excludedPriceList = safeGetStorage('ocare_excluded_prices', null) || [...DEFAULT_EXCLUDED_PRICES];
@@ -889,6 +913,10 @@
       'سنسوداين': ['sensodyne'],
       'ديوركس': ['durex']
     };
+
+    function getMedShortGroup(it) {
+      return (it && it.group && String(it.group).trim()) ? String(it.group).trim() : 'مجموعة 1';
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toastBox');
@@ -1104,59 +1132,66 @@
       return String(p.name || '');
     }
 
-function smartSearchProducts(rawQuery, maxLimit = 30) {
-   const qRaw = String(rawQuery || '').trim();
-   const lang = detectQueryLanguage(qRaw);
-   if (!qRaw) return { items: allProducts.slice(0, maxLimit), total: allProducts.length, lang: 'ar' };
+    function smartSearchProducts(rawQuery, maxLimit = 30) {
+      const qRaw = String(rawQuery || '').trim();
+      const lang = detectQueryLanguage(qRaw);
+      if (!qRaw) return { items: allProducts.slice(0, maxLimit), total: allProducts.length, lang: 'ar' };
 
-   const qNorm = normalizeSearchText(qRaw);
-   const qNoZero = qNorm.replace(/^0+/, '');
-   const tokens = qNorm.split(/\s+/).filter(Boolean);
-   const tokensNoZero = tokens.map(t => t.replace(/^0+/, ''));
+      const qNorm = normalizeSearchText(qRaw);
+      const qNoZero = qNorm.replace(/^0+/, '');
+      const tokens = qNorm.split(/\s+/).filter(Boolean);
+      const tokensNoZero = tokens.map(t => t.replace(/^0+/, ''));
 
-   const scored = [];
-   for (let i = 0; i < allProducts.length; i++) {
-     const p = allProducts[i];
-     const nameArNorm = p._searchAr !== undefined ? p._searchAr : normalizeSearchText(p.name);
-     const nameEnNorm = p._searchEn !== undefined ? p._searchEn : normalizeSearchText(p.name_en || '');
-     const codeNorm = p._searchCode !== undefined ? p._searchCode : normalizeSearchText(p.item_number);
-     const bcNormList = p._searchBc || getProductAllBarcodes(p).map(b => normalizeSearchText(b));
-     const bcNoZeroList = p._searchBcNoZero || bcNormList.map(b => b.replace(/^0+/, ''));
-     const combined = p._searchCombined !== undefined ? p._searchCombined : `${nameArNorm} ${nameEnNorm} ${codeNorm} ${bcNormList.join(' ')}`;
+      const scored = [];
+      for (let i = 0; i < allProducts.length; i++) {
+        const p = allProducts[i];
+        const nameArNorm = p._searchAr !== undefined ? p._searchAr : normalizeSearchText(p.name);
+        const nameEnNorm = p._searchEn !== undefined ? p._searchEn : normalizeSearchText(p.name_en || '');
+        const codeNorm = p._searchCode !== undefined ? p._searchCode : normalizeSearchText(p.item_number);
+        const bcNormList = p._searchBc || getProductAllBarcodes(p).map(b => normalizeSearchText(b));
+        const bcNoZeroList = p._searchBcNoZero || bcNormList.map(b => b.replace(/^0+/, ''));
+        const combined = p._searchCombined !== undefined ? p._searchCombined : `${nameArNorm} ${nameEnNorm} ${codeNorm} ${bcNormList.join(' ')}`;
 
-     let allMatch = true;
-     for (let t = 0; t < tokens.length; t++) {
-       const tok = tokens[t];
-       if (!combined.includes(tok)) {
-         const tnz = tokensNoZero[t];
-         if (!tnz || !bcNoZeroList.some(b => b.includes(tnz))) {
-           allMatch = false;
-           break;
-         }
-       }
-     }
-     if (!allMatch) continue;
+        let allMatch = true;
+        for (let t = 0; t < tokens.length; t++) {
+          const tok = tokens[t];
+          if (!combined.includes(tok)) {
+            const tnz = tokensNoZero[t];
+            if (!tnz || !bcNoZeroList.some(b => b.includes(tnz))) {
+              allMatch = false;
+              break;
+            }
+          }
+        }
+        if (!allMatch) continue;
 
-     const primaryNameNorm = (lang === 'en' && nameEnNorm) ? nameEnNorm : nameArNorm;
-     const secondaryNameNorm = (lang === 'en') ? nameArNorm : nameEnNorm;
-     let score = 50;
-     if (codeNorm === qNorm || bcNormList.includes(qNorm) || (qNoZero && bcNoZeroList.includes(qNoZero))) {
-       score = 1;
-     } else if (codeNorm.startsWith(qNorm) || primaryNameNorm.startsWith(qNorm)) {
-       score = 2;
-     } else if (primaryNameNorm.includes(' ' + qNorm)) {
-       score = 3;
-     } else if (primaryNameNorm.includes(qNorm)) {
-       score = 4;
-     } else if (secondaryNameNorm && secondaryNameNorm.includes(qNorm)) {
-       score = 8;
-     }
-     scored.push({ p, score });
-   }
+        const primaryNameNorm = (lang === 'en' && nameEnNorm) ? nameEnNorm : nameArNorm;
+        const secondaryNameNorm = (lang === 'en') ? nameArNorm : nameEnNorm;
+        let score = 50;
+        if (codeNorm === qNorm || bcNormList.includes(qNorm) || (qNoZero && bcNoZeroList.includes(qNoZero))) {
+          score = 1;
+        } else if (codeNorm.startsWith(qNorm) || primaryNameNorm.startsWith(qNorm)) {
+          score = 2;
+        } else if (primaryNameNorm.includes(' ' + qNorm)) {
+          score = 3;
+        } else if (primaryNameNorm.includes(qNorm)) {
+          score = 4;
+        } else if (secondaryNameNorm && secondaryNameNorm.includes(qNorm)) {
+          score = 8;
+        }
+        scored.push({ p, score });
+      }
 
-   scored.sort((a, b) => a.score - b.score);
-   return { items: scored.slice(0, maxLimit).map(x => x.p), total: scored.length, lang };
- }
+      scored.sort((a, b) => a.score - b.score);
+      return { items: scored.slice(0, maxLimit).map(x => x.p), total: scored.length, lang };
+    }
+
+    function cleanArray(val) {
+      if (!val) return [];
+      const arr = Array.isArray(val) ? val : Object.values(val);
+      return arr.filter(x => x && x !== '_EMPTY_');
+    }
+
     function cleanBatchesMap(val) {
       if (!val || typeof val !== 'object') return {};
       const out = {};
@@ -1238,7 +1273,7 @@ function smartSearchProducts(rawQuery, maxLimit = 30) {
           };
           safeSetStorage('ocare_app_config', appConfig);
           changeSystemTheme(appConfig.activeTheme, false);
-          if (currentUser && currentUser.role === 'admin') renderSettingsUI();
+          if (currentUser && currentUser.role === 'admin' && activeCurrentTab === 'settings') renderSettingsUI();
         }
         if (data.storeImagesMap && typeof data.storeImagesMap === 'object' && !pendingSet.has('storeImagesMap')) {
           storeImagesMap = data.storeImagesMap;
@@ -1257,7 +1292,7 @@ function smartSearchProducts(rawQuery, maxLimit = 30) {
         if (data.excludedPriceList && !pendingSet.has('excludedPriceList')) {
           excludedPriceList = cleanArray(data.excludedPriceList);
           safeSetStorage('ocare_excluded_prices', excludedPriceList);
-          if (currentUser && currentUser.role === 'admin') renderExcludedRulesUI();
+          if (currentUser && currentUser.role === 'admin' && activeCurrentTab === 'settings') renderExcludedRulesUI();
         }
         if (!pendingSet.has('customProducts')) {
           customCloudProducts = cleanArray(data.customProducts);
@@ -1300,19 +1335,22 @@ function smartSearchProducts(rawQuery, maxLimit = 30) {
           safeSetStorage('ocare_changes_report', changesReportList);
         }
 
-syncStatementDropdowns();
-     const medPill = document.getElementById('medShortCountPill');
-     if (medPill) { medPill.style.display = medShortagesList.length > 0 ? 'inline-block' : 'none'; medPill.innerText = medShortagesList.length; }
-     if (activeCurrentTab === 'inventory') renderInventory();
-     else if (activeCurrentTab === 'medShortages') renderMedShortages();
-     else if (activeCurrentTab === 'pricing') renderPriceCalc();
-     else if (activeCurrentTab === 'expiry') renderRegisteredExpiryList();
-     else if (activeCurrentTab === 'barcodeOrder') renderBarcodeOrders();
-     else if (activeCurrentTab === 'shortages') renderShortages();
-     else if (activeCurrentTab === 'statements') renderStatementsView();
-     else if (activeCurrentTab === 'settings') renderAuditLogs();
-     updateNotifBadge();
-     updateMasterEditedBadge();
+        syncStatementDropdowns();
+        const medPill = document.getElementById('medShortCountPill');
+        if (medPill) {
+          medPill.style.display = medShortagesList.length > 0 ? 'inline-block' : 'none';
+          medPill.innerText = medShortagesList.length;
+        }
+        if (activeCurrentTab === 'inventory') renderInventory();
+        else if (activeCurrentTab === 'medShortages') renderMedShortages();
+        else if (activeCurrentTab === 'pricing') renderPriceCalc();
+        else if (activeCurrentTab === 'expiry') renderRegisteredExpiryList();
+        else if (activeCurrentTab === 'barcodeOrder') renderBarcodeOrders();
+        else if (activeCurrentTab === 'shortages') renderShortages();
+        else if (activeCurrentTab === 'statements') renderStatementsView();
+        else if (activeCurrentTab === 'settings') renderAuditLogs();
+        updateNotifBadge();
+        updateMasterEditedBadge();
         isApplyingRemoteUpdate = false;
       });
     }
@@ -1351,38 +1389,38 @@ syncStatementDropdowns();
       }
     }
 
-function rebuildAllProductsList(savedBatchesMap) {
-   const bMap = savedBatchesMap || cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
-   const seenKeys = new Set();
-   const merged = [];
-   [...customCloudProducts, ...baseExcelProducts].forEach(rawP => {
-     if (!rawP || !rawP.name) return;
-     const p = { ...rawP };
-     applyMasterEditsToProduct(p);
-     const uniq = `${String(p.barcode || '').trim()}_${String(p.item_number || '').trim()}`;
-     if (uniq !== '_' && seenKeys.has(uniq)) return;
-     if (uniq !== '_') seenKeys.add(uniq);
-     const key = String(p.barcode || p.item_number || p.uid).replace(/[.#$\[\]\/]/g, '_');
-     p.batches = bMap[key] || bMap[p.barcode] || bMap[p.item_number] || [];
-     const allBc = getProductAllBarcodes(p);
-     if (!p.image) {
-       p.image = allBc.map(b => storeImagesMap[b]).find(Boolean) || storeImagesMap[p.item_number] || '';
-     }
-     p._searchAr = normalizeSearchText(p.name);
-     p._searchEn = normalizeSearchText(p.name_en || '');
-     p._searchCode = normalizeSearchText(p.item_number);
-     p._searchBc = allBc.map(b => normalizeSearchText(b));
-     p._searchBcNoZero = p._searchBc.map(b => b.replace(/^0+/, ''));
-     p._searchCombined = `${p._searchAr} ${p._searchEn} ${p._searchCode} ${p._searchBc.join(' ')}`;
-     merged.push(p);
-   });
-   allProducts = merged;
-   const el = document.getElementById('fiaDatalist');
-   if (el && el.childElementCount === 0 && allProducts.length > 0) {
-     el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
-   }
-   updateMasterEditedBadge();
- }
+    function rebuildAllProductsList(savedBatchesMap) {
+      const bMap = savedBatchesMap || cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
+      const seenKeys = new Set();
+      const merged = [];
+      [...customCloudProducts, ...baseExcelProducts].forEach(rawP => {
+        if (!rawP || !rawP.name) return;
+        const p = { ...rawP };
+        applyMasterEditsToProduct(p);
+        const uniq = `${String(p.barcode || '').trim()}_${String(p.item_number || '').trim()}`;
+        if (uniq !== '_' && seenKeys.has(uniq)) return;
+        if (uniq !== '_') seenKeys.add(uniq);
+        const key = String(p.barcode || p.item_number || p.uid).replace(/[.#$\[\]\/]/g, '_');
+        p.batches = bMap[key] || bMap[p.barcode] || bMap[p.item_number] || [];
+        const allBc = getProductAllBarcodes(p);
+        if (!p.image) {
+          p.image = allBc.map(b => storeImagesMap[b]).find(Boolean) || storeImagesMap[p.item_number] || '';
+        }
+        p._searchAr = normalizeSearchText(p.name);
+        p._searchEn = normalizeSearchText(p.name_en || '');
+        p._searchCode = normalizeSearchText(p.item_number);
+        p._searchBc = allBc.map(b => normalizeSearchText(b));
+        p._searchBcNoZero = p._searchBc.map(b => b.replace(/^0+/, ''));
+        p._searchCombined = `${p._searchAr} ${p._searchEn} ${p._searchCode} ${p._searchBc.join(' ')}`;
+        merged.push(p);
+      });
+      allProducts = merged;
+      const el = document.getElementById('fiaDatalist');
+      if (el && el.childElementCount === 0 && allProducts.length > 0) {
+        el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
+      }
+      updateMasterEditedBadge();
+    }
 
     function checkMaintenanceBlock() {
       if (appConfig.maintenanceMode && (!currentUser || currentUser.role !== 'admin')) {
@@ -1555,7 +1593,7 @@ function rebuildAllProductsList(savedBatchesMap) {
       const q = normalizeSearchText(qRaw);
       if (!q) { box.innerHTML = ''; return; }
 
-      const res = smartSearchProducts(qRaw, 60);
+      const res = smartSearchProducts(qRaw, 50);
       const matches = res.items;
       const isEn = res.lang === 'en';
 
@@ -1736,7 +1774,7 @@ function rebuildAllProductsList(savedBatchesMap) {
       showToast('✅ تم حفظ التعديلات وتوثيق الفروقات في التقارير');
     }
 
-    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة (شامل ملف الأسماء الإنجليزية) ---
+    // --- معالج التحديث الأسبوعي الذكي لملفات ICP الثلاثة ---
     const icpThreeBuffers = { price: null, barcode: null, english: null };
     const icpSlotLayouts = { price: '', barcode: '', english: '' };
     let pendingIcpDeltas = {};
@@ -2448,8 +2486,8 @@ function rebuildAllProductsList(savedBatchesMap) {
       const savedBatches = cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
       for (const fileName of ['تحديد السعر والقسم.xlsx', 'pharmacy_data.xlsx', 'inventory.xlsx']) {
         try {
-          const res = await fetch(fileName);
-          if (res.ok) {
+          const res = await fetch(encodeURI(fileName));
+          if (res.ok && typeof XLSX !== 'undefined') {
             const buf = await res.arrayBuffer();
             const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
@@ -2476,10 +2514,19 @@ function rebuildAllProductsList(savedBatchesMap) {
                 });
               }
             });
-            if (items.length > 0) { baseExcelProducts = items; rebuildAllProductsList(savedBatches); renderInventory(); return; }
+            if (items.length > 0) {
+              baseExcelProducts = items;
+              inventoryLoadedOnce = true;
+              rebuildAllProductsList(savedBatches);
+              renderInventory();
+              return;
+            }
           }
         } catch(e) {}
       }
+      inventoryLoadedOnce = true;
+      rebuildAllProductsList(savedBatches);
+      renderInventory();
     }
 
     function writeStyledExcelWorkbook(rows, sheetName, fileName) {
@@ -2575,89 +2622,95 @@ function rebuildAllProductsList(savedBatchesMap) {
       writeStyledExcelWorkbook(rows, 'المخزون', 'مخزون_أوكير_الكامل.xlsx');
     }
 
-    // --- عرض المخزون ---
-let invSearchTimer = null, qrObserver = null;
+    // --- عرض المخزون السريع مع الرسم الكسول للباركود ---
+    function debouncedRenderInventory() {
+      clearTimeout(invSearchTimer);
+      invSearchTimer = setTimeout(() => renderInventory(), 180);
+    }
 
- function debouncedRenderInventory() {
-   clearTimeout(invSearchTimer);
-   invSearchTimer = setTimeout(() => renderInventory(), 180);
- }
+    function observeInventoryQRs() {
+      try {
+        if (qrObserver) qrObserver.disconnect();
+        if (typeof QRCode === 'undefined') return;
+        const drawQR = (el) => {
+          if (!el || el.dataset.qrDone) return;
+          el.dataset.qrDone = '1';
+          new QRCode(el, {
+            text: el.getAttribute('data-qr') || '0',
+            width: 96,
+            height: 96,
+            colorDark: '#0F172A',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.L
+          });
+        };
+        if ('IntersectionObserver' in window) {
+          qrObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                drawQR(entry.target);
+                qrObserver.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '150px' });
+          document.querySelectorAll('.inv-qr-free').forEach(el => qrObserver.observe(el));
+        } else {
+          document.querySelectorAll('.inv-qr-free').forEach(drawQR);
+        }
+      } catch(e) {}
+    }
 
- function observeInventoryQRs() {
-   if (qrObserver) qrObserver.disconnect();
-   if (typeof QRCode === 'undefined') return;
-   const drawQR = (el) => {
-     if (!el || el.dataset.qrDone) return;
-     el.dataset.qrDone = '1';
-     new QRCode(el, {
-       text: el.getAttribute('data-qr') || '0',
-       width: 96,
-       height: 96,
-       colorDark: '#0F172A',
-       colorLight: '#FFFFFF',
-       correctLevel: QRCode.CorrectLevel.L
-     });
-   };
-   if ('IntersectionObserver' in window) {
-     qrObserver = new IntersectionObserver((entries) => {
-       entries.forEach(entry => {
-         if (entry.isIntersecting) {
-           drawQR(entry.target);
-           qrObserver.unobserve(entry.target);
-         }
-       });
-     }, { rootMargin: '150px' });
-     document.querySelectorAll('.inv-qr-free').forEach(el => qrObserver.observe(el));
-   } else {
-     document.querySelectorAll('.inv-qr-free').forEach(drawQR);
-   }
- }
+    function renderInventory() {
+      const qInp = document.getElementById('mainSearch');
+      const qRaw = String((qInp && qInp.value) || '').trim();
+      const clrBtn = document.getElementById('clearMainSearchBtn');
+      if (clrBtn) clrBtn.style.display = qRaw ? 'inline-block' : 'none';
 
- function renderInventory() {
-   const qInp = document.getElementById('mainSearch');
-   const qRaw = String((qInp && qInp.value) || '').trim();
-   const clrBtn = document.getElementById('clearMainSearchBtn');
-   if (clrBtn) clrBtn.style.display = qRaw ? 'inline-block' : 'none';
+      const box = document.getElementById('inventoryList');
+      if (!box) return;
+      if (!allProducts.length && !inventoryLoadedOnce) {
+        box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);font-weight:800;">⏳ جاري تحميل أصناف المخزون...</div>`;
+        return;
+      }
 
-   const searchRes = smartSearchProducts(qRaw, 30);
-   const filtered = searchRes.items;
-   const isEnSearch = searchRes.lang === 'en';
-   const box = document.getElementById('inventoryList');
-   if (!box) return;
-   if (!filtered.length) {
-     box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة للبحث.</div>`;
-     return;
-   }
+      const searchRes = smartSearchProducts(qRaw, 30);
+      const filtered = searchRes.items;
+      const isEnSearch = searchRes.lang === 'en';
+      if (!filtered.length) {
+        box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة للبحث.</div>`;
+        return;
+      }
 
-   box.innerHTML = filtered.map((p, idx) => {
-     const bHtml = (p.batches && p.batches.length) ? p.batches.map(b => `<span class="b-chip b-exp">📅 ${b.exp} (${b.qty})</span>`).join('') : '';
-     const dispPrimary = getProductDisplayTitle(p, searchRes.lang);
-     const dispSecondary = (isEnSearch && p.name_en && p.name_en.trim()) ? String(p.name || '') : String(p.name_en || '');
-     const primaryIsEn = isEnSearch && p.name_en && p.name_en.trim();
-     const secondaryIsEn = !primaryIsEn && dispSecondary;
-     const scanCode = String(p.barcode || p.item_number || '').trim();
+      box.innerHTML = filtered.map((p, idx) => {
+        const bHtml = (p.batches && p.batches.length) ? p.batches.map(b => `<span class="b-chip b-exp">📅 ${b.exp} (${b.qty})</span>`).join('') : '';
+        const dispPrimary = getProductDisplayTitle(p, searchRes.lang);
+        const dispSecondary = (isEnSearch && p.name_en && p.name_en.trim()) ? String(p.name || '') : String(p.name_en || '');
+        const primaryIsEn = isEnSearch && p.name_en && p.name_en.trim();
+        const secondaryIsEn = !primaryIsEn && dispSecondary;
+        const scanCode = String(p.barcode || p.item_number || '').trim();
 
-     return `<div class="inv-bento">
-       <div class="inv-qr-free" id="inv_qr_${idx}" data-qr="${escapeHtmlSafe(scanCode)}" onclick="openQrZoomModal('${p.uid}')" title="اضغط لتكبير الباركود ومسحه"></div>
-       <div class="inv-info">
-         <div class="inv-title ${primaryIsEn ? 'en-title' : ''}">${highlightSearchMatch(dispPrimary, qRaw)}</div>
-         ${dispSecondary ? `<div class="inv-sub-title ${secondaryIsEn ? 'en-sub' : ''}">${highlightSearchMatch(dispSecondary, qRaw)}</div>` : ''}
-         <div class="inv-codes">رقم: <strong>${p.item_number || '-'}</strong> | باركود: <strong>${scanCode || '-'}</strong></div>
-         ${bHtml ? `<div>${bHtml}</div>` : ''}
-       </div>
-       <div class="inv-left">
-         <div class="price-tag">${Number(p.price || 0).toFixed(2)} ر.س</div>
-         <div style="display:flex;gap:5px;">
-           <button class="btn-add-p" onclick="addToPriceCalc('${p.uid}')" title="إضافة لعرض السعر" style="padding:6px 9px;font-size:0.8rem;">💰</button>
-           <button class="btn-sub" onclick="quickSendToExpiry('${p.uid}')" title="تاريخ الصلاحية">📅</button>
-           <button class="btn-sub" onclick="addItemToBarcodeOrder('${p.uid}')" title="طباعة الباركود">🏷️</button>
-         </div>
-       </div>
-     </div>`;
-   }).join('');
+        return `<div class="inv-bento">
+          <div class="inv-qr-free" id="inv_qr_${idx}" data-qr="${escapeHtmlSafe(scanCode)}" onclick="openQrZoomModal('${p.uid}')" title="اضغط لتكبير الباركود ومسحه"></div>
+          <div class="inv-info">
+            <div class="inv-title ${primaryIsEn ? 'en-title' : ''}">${highlightSearchMatch(dispPrimary, qRaw)}</div>
+            ${dispSecondary ? `<div class="inv-sub-title ${secondaryIsEn ? 'en-sub' : ''}">${highlightSearchMatch(dispSecondary, qRaw)}</div>` : ''}
+            <div class="inv-codes">رقم: <strong>${p.item_number || '-'}</strong> | باركود: <strong>${scanCode || '-'}</strong></div>
+            ${bHtml ? `<div>${bHtml}</div>` : ''}
+          </div>
+          <div class="inv-left">
+            <div class="price-tag">${Number(p.price || 0).toFixed(2)} ر.س</div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-add-p" onclick="addToPriceCalc('${p.uid}')" title="إضافة لعرض السعر" style="padding:6px 9px;font-size:0.8rem;">💰</button>
+              <button class="btn-sub" onclick="quickSendToExpiry('${p.uid}')" title="تاريخ الصلاحية">📅</button>
+              <button class="btn-sub" onclick="addItemToBarcodeOrder('${p.uid}')" title="طباعة الباركود">🏷️</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
 
-   observeInventoryQRs();
- }
+      observeInventoryQRs();
+    }
+
     function openQrZoomModal(uid) {
       const p = allProducts.find(x => x.uid === uid);
       if (!p) return;
@@ -2673,7 +2726,7 @@ let invSearchTimer = null, qrObserver = null;
       document.getElementById('qrZoomModal').style.display = 'flex';
     }
 
-    // --- نواقص الأدوية ---
+    // --- نواقص الأدوية (4 مجموعات مثل طباعة الباركود) ---
     function syncMedShortages() {
       safeSetStorage('ocare_med_shortages_list', medShortagesList);
       safeSetStorage('ocare_med_shortages_arrived', medShortagesArrived);
@@ -2686,7 +2739,8 @@ let invSearchTimer = null, qrObserver = null;
       if (checkMaintenanceBlock()) return;
       const p = allProducts.find(x => x.uid === uid);
       if (!p) return;
-      const ex = medShortagesList.find(x => x.uid === uid && x.status !== 'arrived');
+      const grp = (document.getElementById('medShortGroupSelect') && document.getElementById('medShortGroupSelect').value) || 'مجموعة 1';
+      const ex = medShortagesList.find(x => x.uid === uid && getMedShortGroup(x) === grp && x.status !== 'arrived');
       if (ex) {
         ex.qty = (parseInt(ex.qty, 10) || 1) + 1;
       } else {
@@ -2696,6 +2750,7 @@ let invSearchTimer = null, qrObserver = null;
           item_number: p.item_number || '-',
           barcode: p.barcode || '-',
           name: p.name,
+          group: grp,
           qty: 1,
           status: 'waiting',
           by: currentUser ? currentUser.name : 'موظف',
@@ -2703,13 +2758,14 @@ let invSearchTimer = null, qrObserver = null;
         });
       }
       syncMedShortages();
-      showToast(`💊 أضيف لنواقص الأدوية: ${p.name}`);
+      showToast(`💊 أضيف لنواقص الأدوية (${grp}): ${p.name}`);
     }
 
     function addCustomMedShortage() {
       if (checkMaintenanceBlock()) return;
       const nameInp = document.getElementById('medShortCustomNameInp');
       const qtyInp = document.getElementById('medShortQtyInp');
+      const grp = (document.getElementById('medShortGroupSelect') && document.getElementById('medShortGroupSelect').value) || 'مجموعة 1';
       const name = String((nameInp && nameInp.value) || '').trim();
       if (!name) return alert('يرجى كتابة اسم الدواء المطلوب');
       const qty = Math.max(1, parseInt((qtyInp && qtyInp.value) || '1', 10) || 1);
@@ -2720,6 +2776,7 @@ let invSearchTimer = null, qrObserver = null;
         item_number: 'غير مسجل',
         barcode: '-',
         name,
+        group: grp,
         qty,
         status: 'waiting',
         by: currentUser ? currentUser.name : 'موظف',
@@ -2729,8 +2786,8 @@ let invSearchTimer = null, qrObserver = null;
       if (nameInp) nameInp.value = '';
       if (qtyInp) qtyInp.value = '1';
       syncMedShortages();
-      logAuditAction(`إضافة نقص دواء (${name})`);
-      showToast(`💊 تمت إضافة (${name}) لقائمة نواقص الأدوية`);
+      logAuditAction(`إضافة نقص دواء (${name} - ${grp})`);
+      showToast(`💊 تمت إضافة (${name}) في ${grp}`);
     }
 
     function changeMedShortQty(id, d) {
@@ -2749,6 +2806,7 @@ let invSearchTimer = null, qrObserver = null;
       if (newStatus === 'arrived') {
         const archivedItem = {
           ...item,
+          group: getMedShortGroup(item),
           status: 'arrived',
           arrivedDate: new Date().toLocaleDateString('ar-SA'),
           arrivedBy: currentUser ? currentUser.name : 'موظف'
@@ -2777,22 +2835,30 @@ let invSearchTimer = null, qrObserver = null;
     function renderMedShortages() {
       const box = document.getElementById('medShortagesListContainer');
       const pill = document.getElementById('medShortCountPill');
+      const grpSel = document.getElementById('medShortGroupSelect');
+      const grpBadge = document.getElementById('medShortGroupCountBadge');
+      const activeGrp = (grpSel && grpSel.value) || 'مجموعة 1';
+
       if (pill) {
         pill.style.display = medShortagesList.length > 0 ? 'inline-block' : 'none';
         pill.innerText = medShortagesList.length;
       }
+
+      const list = medShortagesList.filter(it => getMedShortGroup(it) === activeGrp);
+      if (grpBadge) grpBadge.innerText = `${list.length} صنف`;
       if (!box) return;
-      if (!medShortagesList.length) {
-        box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:0.8rem;">لا توجد نواقص أدوية مسجلة حالياً.</div>`;
+
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:0.8rem;">لا توجد نواقص أدوية مسجلة في (${activeGrp}).</div>`;
         return;
       }
-      box.innerHTML = medShortagesList.map(it => {
+      box.innerHTML = list.map(it => {
         const st = it.status || 'waiting';
         return `<div class="calc-row" style="align-items:flex-start;">
           <div style="flex:1;min-width:0;">
             <div style="font-size:0.84rem;font-weight:900;color:var(--text);">${escapeHtmlSafe(it.name)}</div>
             <div style="font-size:0.71rem;color:var(--muted);margin-top:2px;">
-              رقم: <strong>${escapeHtmlSafe(it.item_number)}</strong> | 📅 ${it.date || ''}
+              رقم: <strong>${escapeHtmlSafe(it.item_number)}</strong> | ${escapeHtmlSafe(getMedShortGroup(it))} | 📅 ${it.date || ''}
             </div>
             <div class="med-status-group">
               <button type="button" class="ms-btn ${st === 'waiting' ? 'active-wait' : ''}" onclick="setMedShortageStatus('${it.id}','waiting')">⏳ بانتظار الطلب</button>
@@ -3297,21 +3363,31 @@ let invSearchTimer = null, qrObserver = null;
       }
       if (type === 'medShortages') {
         const mode = (document.getElementById('medShortReportFilter') && document.getElementById('medShortReportFilter').value) || 'ALL';
+        const grpFilter = (document.getElementById('medShortReportGroupFilter') && document.getElementById('medShortReportGroupFilter').value) || 'ALL';
         const statusLabel = (s) => s === 'arrived' ? 'تم الوصول' : (s === 'ordered' ? 'تم الطلب' : 'بانتظار الطلب');
         let combined = [];
-        if (mode === 'ACTIVE') combined = [...medShortagesList];
+        if (mode === 'WAITING') combined = medShortagesList.filter(x => (x.status || 'waiting') === 'waiting');
+        else if (mode === 'ORDERED') combined = medShortagesList.filter(x => x.status === 'ordered');
         else if (mode === 'ARRIVED') combined = [...medShortagesArrived];
         else combined = [...medShortagesList, ...medShortagesArrived];
 
+        if (grpFilter !== 'ALL') {
+          combined = combined.filter(x => getMedShortGroup(x) === grpFilter);
+        }
+
+        const modeTitleMap = { ALL: 'الكل', WAITING: 'بانتظار الطلب', ORDERED: 'تم الطلب', ARRIVED: 'تم الوصول' };
+        const grpSuffix = grpFilter === 'ALL' ? '' : ` - ${grpFilter}`;
         return {
-          title: 'تقرير نواقص الأدوية',
+          title: `تقرير نواقص الأدوية (${modeTitleMap[mode] || 'الكل'}${grpSuffix})`,
           rows: combined.map(x => ({
+            'المجموعة': getMedShortGroup(x),
             'رقم الصنف': x.item_number || '-',
+            'الباركود': x.barcode || '-',
             'اسم الدواء': x.name,
             'الكمية': x.qty,
             'الحالة': statusLabel(x.status),
             'التاريخ': x.arrivedDate || x.date || '-',
-            'الموظف': x.by || '-'
+            'الموظف': x.arrivedBy || x.by || '-'
           }))
         };
       }
@@ -3412,7 +3488,7 @@ let invSearchTimer = null, qrObserver = null;
       const qRaw = String(val || '').trim();
       if (!qRaw) { box.style.display = 'none'; return; }
 
-      const res = smartSearchProducts(qRaw, 100);
+      const res = smartSearchProducts(qRaw, 50);
       const isEnSearch = res.lang === 'en';
       if (!res.items.length) {
         box.innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);font-size:0.78rem;">لا توجد أصناف مطابقة</div>`;
@@ -3583,6 +3659,7 @@ let invSearchTimer = null, qrObserver = null;
         const nb = document.getElementById('bottomNav_' + v); if (nb) nb.classList.toggle('active', v === tab);
       });
       updateGreetingVisibility(tab);
+      if (tab === 'inventory') renderInventory();
       if (tab === 'medShortages') renderMedShortages();
       if (tab === 'pricing') renderPriceCalc();
       if (tab === 'expiry') renderRegisteredExpiryList();
