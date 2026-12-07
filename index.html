@@ -13,7 +13,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -315,8 +314,7 @@
       <div class="header-search-wrap">
         <div class="laser-bar">
           <button class="laser-btn" onclick="openScanner('search')" title="ماسح الباركود الليزري"><svg width="22" height="22"><use href="#icon-laser-scanner"></use></svg></button>
-          <input type="text" id="mainSearch" placeholder="ابحث عن صنف..." oninput="renderInventory()">
-          <button id="clearMainSearchBtn" onclick="document.getElementById('mainSearch').value='';renderInventory();" style="display:none;border:none;background:#E2E8F0;color:#475569;width:22px;height:22px;border-radius:50%;font-size:0.72rem;font-weight:900;cursor:pointer;">✕</button>
+<input type="text" id="mainSearch" placeholder="ابحث عن صنف..." oninput="debouncedRenderInventory()">          <button id="clearMainSearchBtn" onclick="document.getElementById('mainSearch').value='';renderInventory();" style="display:none;border:none;background:#E2E8F0;color:#475569;width:22px;height:22px;border-radius:50%;font-size:0.72rem;font-weight:900;cursor:pointer;">✕</button>
           <span style="color:#64748B;">🔍</span>
         </div>
       </div>
@@ -1106,59 +1104,59 @@
       return String(p.name || '');
     }
 
-    function smartSearchProducts(rawQuery, maxLimit = 100) {
-      const qRaw = String(rawQuery || '').trim();
-      const lang = detectQueryLanguage(qRaw);
-      if (!qRaw) return { items: allProducts.slice(0, maxLimit), total: allProducts.length, lang: 'ar' };
+function smartSearchProducts(rawQuery, maxLimit = 30) {
+   const qRaw = String(rawQuery || '').trim();
+   const lang = detectQueryLanguage(qRaw);
+   if (!qRaw) return { items: allProducts.slice(0, maxLimit), total: allProducts.length, lang: 'ar' };
 
-      const qNorm = normalizeSearchText(qRaw);
-      const qNoZero = qNorm.replace(/^0+/, '');
-      const tokens = qNorm.split(/\s+/).filter(Boolean);
+   const qNorm = normalizeSearchText(qRaw);
+   const qNoZero = qNorm.replace(/^0+/, '');
+   const tokens = qNorm.split(/\s+/).filter(Boolean);
+   const tokensNoZero = tokens.map(t => t.replace(/^0+/, ''));
 
-      const scored = [];
-      for (let i = 0; i < allProducts.length; i++) {
-        const p = allProducts[i];
-        const nameArNorm = normalizeSearchText(p.name);
-        const nameEnNorm = normalizeSearchText(p.name_en || '');
-        const codeNorm = normalizeSearchText(p.item_number);
-        const allBc = getProductAllBarcodes(p);
-        const bcNormList = allBc.map(b => normalizeSearchText(b));
+   const scored = [];
+   for (let i = 0; i < allProducts.length; i++) {
+     const p = allProducts[i];
+     const nameArNorm = p._searchAr !== undefined ? p._searchAr : normalizeSearchText(p.name);
+     const nameEnNorm = p._searchEn !== undefined ? p._searchEn : normalizeSearchText(p.name_en || '');
+     const codeNorm = p._searchCode !== undefined ? p._searchCode : normalizeSearchText(p.item_number);
+     const bcNormList = p._searchBc || getProductAllBarcodes(p).map(b => normalizeSearchText(b));
+     const bcNoZeroList = p._searchBcNoZero || bcNormList.map(b => b.replace(/^0+/, ''));
+     const combined = p._searchCombined !== undefined ? p._searchCombined : `${nameArNorm} ${nameEnNorm} ${codeNorm} ${bcNormList.join(' ')}`;
 
-        const primaryNameNorm = (lang === 'en' && nameEnNorm) ? nameEnNorm : nameArNorm;
-        const secondaryNameNorm = (lang === 'en') ? nameArNorm : nameEnNorm;
-        const combined = `${primaryNameNorm} ${secondaryNameNorm} ${codeNorm} ${bcNormList.join(' ')}`;
+     let allMatch = true;
+     for (let t = 0; t < tokens.length; t++) {
+       const tok = tokens[t];
+       if (!combined.includes(tok)) {
+         const tnz = tokensNoZero[t];
+         if (!tnz || !bcNoZeroList.some(b => b.includes(tnz))) {
+           allMatch = false;
+           break;
+         }
+       }
+     }
+     if (!allMatch) continue;
 
-        const allMatch = tokens.every(tok => {
-          const tokNoZero = tok.replace(/^0+/, '');
-          return combined.includes(tok) || (tokNoZero && bcNormList.some(b => b.replace(/^0+/, '').includes(tokNoZero)));
-        });
-        if (!allMatch) continue;
+     const primaryNameNorm = (lang === 'en' && nameEnNorm) ? nameEnNorm : nameArNorm;
+     const secondaryNameNorm = (lang === 'en') ? nameArNorm : nameEnNorm;
+     let score = 50;
+     if (codeNorm === qNorm || bcNormList.includes(qNorm) || (qNoZero && bcNoZeroList.includes(qNoZero))) {
+       score = 1;
+     } else if (codeNorm.startsWith(qNorm) || primaryNameNorm.startsWith(qNorm)) {
+       score = 2;
+     } else if (primaryNameNorm.includes(' ' + qNorm)) {
+       score = 3;
+     } else if (primaryNameNorm.includes(qNorm)) {
+       score = 4;
+     } else if (secondaryNameNorm && secondaryNameNorm.includes(qNorm)) {
+       score = 8;
+     }
+     scored.push({ p, score });
+   }
 
-        let score = 50;
-        if (codeNorm === qNorm || bcNormList.includes(qNorm) || (qNoZero && bcNormList.some(b => b.replace(/^0+/, '') === qNoZero))) {
-          score = 1;
-        } else if (codeNorm.startsWith(qNorm) || primaryNameNorm.startsWith(qNorm)) {
-          score = 2;
-        } else if (primaryNameNorm.split(/\s+/).some(w => w.startsWith(qNorm))) {
-          score = 3;
-        } else if (primaryNameNorm.includes(qNorm)) {
-          score = 4;
-        } else if (secondaryNameNorm && secondaryNameNorm.includes(qNorm)) {
-          score = 8;
-        }
-        scored.push({ p, score });
-      }
-
-      scored.sort((a, b) => a.score - b.score);
-      return { items: scored.slice(0, maxLimit).map(x => x.p), total: scored.length, lang };
-    }
-
-    function cleanArray(val) {
-      if (!val) return [];
-      const arr = Array.isArray(val) ? val : Object.values(val);
-      return arr.filter(x => x && x !== '_EMPTY_');
-    }
-
+   scored.sort((a, b) => a.score - b.score);
+   return { items: scored.slice(0, maxLimit).map(x => x.p), total: scored.length, lang };
+ }
     function cleanBatchesMap(val) {
       if (!val || typeof val !== 'object') return {};
       const out = {};
@@ -1302,17 +1300,19 @@
           safeSetStorage('ocare_changes_report', changesReportList);
         }
 
-        renderInventory();
-        renderMedShortages();
-        renderPriceCalc();
-        renderRegisteredExpiryList();
-        renderBarcodeOrders();
-        renderShortages();
-        syncStatementDropdowns();
-        renderStatementsView();
-        renderAuditLogs();
-        updateNotifBadge();
-        updateMasterEditedBadge();
+syncStatementDropdowns();
+     const medPill = document.getElementById('medShortCountPill');
+     if (medPill) { medPill.style.display = medShortagesList.length > 0 ? 'inline-block' : 'none'; medPill.innerText = medShortagesList.length; }
+     if (activeCurrentTab === 'inventory') renderInventory();
+     else if (activeCurrentTab === 'medShortages') renderMedShortages();
+     else if (activeCurrentTab === 'pricing') renderPriceCalc();
+     else if (activeCurrentTab === 'expiry') renderRegisteredExpiryList();
+     else if (activeCurrentTab === 'barcodeOrder') renderBarcodeOrders();
+     else if (activeCurrentTab === 'shortages') renderShortages();
+     else if (activeCurrentTab === 'statements') renderStatementsView();
+     else if (activeCurrentTab === 'settings') renderAuditLogs();
+     updateNotifBadge();
+     updateMasterEditedBadge();
         isApplyingRemoteUpdate = false;
       });
     }
@@ -1351,30 +1351,38 @@
       }
     }
 
-    function rebuildAllProductsList(savedBatchesMap) {
-      const bMap = savedBatchesMap || cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
-      const seenKeys = new Set();
-      const merged = [];
-      [...customCloudProducts, ...baseExcelProducts].forEach(rawP => {
-        if (!rawP || !rawP.name) return;
-        const p = { ...rawP };
-        applyMasterEditsToProduct(p);
-        const uniq = `${String(p.barcode || '').trim()}_${String(p.item_number || '').trim()}`;
-        if (uniq !== '_' && seenKeys.has(uniq)) return;
-        if (uniq !== '_') seenKeys.add(uniq);
-        const key = String(p.barcode || p.item_number || p.uid).replace(/[.#$\[\]\/]/g, '_');
-        p.batches = bMap[key] || bMap[p.barcode] || bMap[p.item_number] || [];
-        if (!p.image) {
-          const allBc = getProductAllBarcodes(p);
-          p.image = allBc.map(b => storeImagesMap[b]).find(Boolean) || storeImagesMap[p.item_number] || '';
-        }
-        merged.push(p);
-      });
-      allProducts = merged;
-      const el = document.getElementById('fiaDatalist');
-      if (el) el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
-      updateMasterEditedBadge();
-    }
+function rebuildAllProductsList(savedBatchesMap) {
+   const bMap = savedBatchesMap || cleanBatchesMap(safeGetStorage('ocare_saved_batches', {}));
+   const seenKeys = new Set();
+   const merged = [];
+   [...customCloudProducts, ...baseExcelProducts].forEach(rawP => {
+     if (!rawP || !rawP.name) return;
+     const p = { ...rawP };
+     applyMasterEditsToProduct(p);
+     const uniq = `${String(p.barcode || '').trim()}_${String(p.item_number || '').trim()}`;
+     if (uniq !== '_' && seenKeys.has(uniq)) return;
+     if (uniq !== '_') seenKeys.add(uniq);
+     const key = String(p.barcode || p.item_number || p.uid).replace(/[.#$\[\]\/]/g, '_');
+     p.batches = bMap[key] || bMap[p.barcode] || bMap[p.item_number] || [];
+     const allBc = getProductAllBarcodes(p);
+     if (!p.image) {
+       p.image = allBc.map(b => storeImagesMap[b]).find(Boolean) || storeImagesMap[p.item_number] || '';
+     }
+     p._searchAr = normalizeSearchText(p.name);
+     p._searchEn = normalizeSearchText(p.name_en || '');
+     p._searchCode = normalizeSearchText(p.item_number);
+     p._searchBc = allBc.map(b => normalizeSearchText(b));
+     p._searchBcNoZero = p._searchBc.map(b => b.replace(/^0+/, ''));
+     p._searchCombined = `${p._searchAr} ${p._searchEn} ${p._searchCode} ${p._searchBc.join(' ')}`;
+     merged.push(p);
+   });
+   allProducts = merged;
+   const el = document.getElementById('fiaDatalist');
+   if (el && el.childElementCount === 0 && allProducts.length > 0) {
+     el.innerHTML = [...new Set(allProducts.map(p => p.fia))].map(f => `<option value="${f}">`).join('');
+   }
+   updateMasterEditedBadge();
+ }
 
     function checkMaintenanceBlock() {
       if (appConfig.maintenanceMode && (!currentUser || currentUser.role !== 'admin')) {
@@ -2568,66 +2576,88 @@
     }
 
     // --- عرض المخزون ---
-    function renderInventory() {
-      const qInp = document.getElementById('mainSearch');
-      const qRaw = String((qInp && qInp.value) || '').trim();
-      const clrBtn = document.getElementById('clearMainSearchBtn');
-      if (clrBtn) clrBtn.style.display = qRaw ? 'inline-block' : 'none';
+let invSearchTimer = null, qrObserver = null;
 
-      const searchRes = smartSearchProducts(qRaw, 100);
-      const filtered = searchRes.items;
-      const isEnSearch = searchRes.lang === 'en';
-      const box = document.getElementById('inventoryList');
-      if (!box) return;
-      if (!filtered.length) {
-        box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة للبحث.</div>`;
-        return;
-      }
+ function debouncedRenderInventory() {
+   clearTimeout(invSearchTimer);
+   invSearchTimer = setTimeout(() => renderInventory(), 180);
+ }
 
-      box.innerHTML = filtered.map((p, idx) => {
-        const bHtml = (p.batches && p.batches.length) ? p.batches.map(b => `<span class="b-chip b-exp">📅 ${b.exp} (${b.qty})</span>`).join('') : '';
-        const dispPrimary = getProductDisplayTitle(p, searchRes.lang);
-        const dispSecondary = (isEnSearch && p.name_en && p.name_en.trim()) ? String(p.name || '') : String(p.name_en || '');
-        const primaryIsEn = isEnSearch && p.name_en && p.name_en.trim();
-        const secondaryIsEn = !primaryIsEn && dispSecondary;
-        const scanCode = String(p.barcode || p.item_number || '').trim();
+ function observeInventoryQRs() {
+   if (qrObserver) qrObserver.disconnect();
+   if (typeof QRCode === 'undefined') return;
+   const drawQR = (el) => {
+     if (!el || el.dataset.qrDone) return;
+     el.dataset.qrDone = '1';
+     new QRCode(el, {
+       text: el.getAttribute('data-qr') || '0',
+       width: 96,
+       height: 96,
+       colorDark: '#0F172A',
+       colorLight: '#FFFFFF',
+       correctLevel: QRCode.CorrectLevel.L
+     });
+   };
+   if ('IntersectionObserver' in window) {
+     qrObserver = new IntersectionObserver((entries) => {
+       entries.forEach(entry => {
+         if (entry.isIntersecting) {
+           drawQR(entry.target);
+           qrObserver.unobserve(entry.target);
+         }
+       });
+     }, { rootMargin: '150px' });
+     document.querySelectorAll('.inv-qr-free').forEach(el => qrObserver.observe(el));
+   } else {
+     document.querySelectorAll('.inv-qr-free').forEach(drawQR);
+   }
+ }
 
-        return `<div class="inv-bento">
-          <div class="inv-qr-free" id="inv_qr_${idx}" data-qr="${escapeHtmlSafe(scanCode)}" onclick="openQrZoomModal('${p.uid}')" title="اضغط لتكبير الباركود ومسحه"></div>
-          <div class="inv-info">
-            <div class="inv-title ${primaryIsEn ? 'en-title' : ''}">${highlightSearchMatch(dispPrimary, qRaw)}</div>
-            ${dispSecondary ? `<div class="inv-sub-title ${secondaryIsEn ? 'en-sub' : ''}">${highlightSearchMatch(dispSecondary, qRaw)}</div>` : ''}
-            <div class="inv-codes">رقم: <strong>${p.item_number || '-'}</strong> | باركود: <strong>${scanCode || '-'}</strong></div>
-            ${bHtml ? `<div>${bHtml}</div>` : ''}
-          </div>
-          <div class="inv-left">
-            <div class="price-tag">${Number(p.price || 0).toFixed(2)} ر.س</div>
-            <div style="display:flex;gap:5px;">
-              <button class="btn-add-p" onclick="addToPriceCalc('${p.uid}')" title="إضافة لعرض السعر" style="padding:6px 9px;font-size:0.8rem;">💰</button>
-              <button class="btn-sub" onclick="quickSendToExpiry('${p.uid}')" title="تاريخ الصلاحية">📅</button>
-              <button class="btn-sub" onclick="addItemToBarcodeOrder('${p.uid}')" title="طباعة الباركود">🏷️</button>
-            </div>
-          </div>
-        </div>`;
-      }).join('');
+ function renderInventory() {
+   const qInp = document.getElementById('mainSearch');
+   const qRaw = String((qInp && qInp.value) || '').trim();
+   const clrBtn = document.getElementById('clearMainSearchBtn');
+   if (clrBtn) clrBtn.style.display = qRaw ? 'inline-block' : 'none';
 
-      if (typeof QRCode !== 'undefined') {
-        filtered.forEach((p, idx) => {
-          const el = document.getElementById('inv_qr_' + idx);
-          if (el) {
-            new QRCode(el, {
-              text: el.getAttribute('data-qr') || '0',
-              width: 112,
-              height: 112,
-              colorDark: '#0F172A',
-              colorLight: '#FFFFFF',
-              correctLevel: QRCode.CorrectLevel.L
-            });
-          }
-        });
-      }
-    }
+   const searchRes = smartSearchProducts(qRaw, 30);
+   const filtered = searchRes.items;
+   const isEnSearch = searchRes.lang === 'en';
+   const box = document.getElementById('inventoryList');
+   if (!box) return;
+   if (!filtered.length) {
+     box.innerHTML = `<div class="bento-card" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة للبحث.</div>`;
+     return;
+   }
 
+   box.innerHTML = filtered.map((p, idx) => {
+     const bHtml = (p.batches && p.batches.length) ? p.batches.map(b => `<span class="b-chip b-exp">📅 ${b.exp} (${b.qty})</span>`).join('') : '';
+     const dispPrimary = getProductDisplayTitle(p, searchRes.lang);
+     const dispSecondary = (isEnSearch && p.name_en && p.name_en.trim()) ? String(p.name || '') : String(p.name_en || '');
+     const primaryIsEn = isEnSearch && p.name_en && p.name_en.trim();
+     const secondaryIsEn = !primaryIsEn && dispSecondary;
+     const scanCode = String(p.barcode || p.item_number || '').trim();
+
+     return `<div class="inv-bento">
+       <div class="inv-qr-free" id="inv_qr_${idx}" data-qr="${escapeHtmlSafe(scanCode)}" onclick="openQrZoomModal('${p.uid}')" title="اضغط لتكبير الباركود ومسحه"></div>
+       <div class="inv-info">
+         <div class="inv-title ${primaryIsEn ? 'en-title' : ''}">${highlightSearchMatch(dispPrimary, qRaw)}</div>
+         ${dispSecondary ? `<div class="inv-sub-title ${secondaryIsEn ? 'en-sub' : ''}">${highlightSearchMatch(dispSecondary, qRaw)}</div>` : ''}
+         <div class="inv-codes">رقم: <strong>${p.item_number || '-'}</strong> | باركود: <strong>${scanCode || '-'}</strong></div>
+         ${bHtml ? `<div>${bHtml}</div>` : ''}
+       </div>
+       <div class="inv-left">
+         <div class="price-tag">${Number(p.price || 0).toFixed(2)} ر.س</div>
+         <div style="display:flex;gap:5px;">
+           <button class="btn-add-p" onclick="addToPriceCalc('${p.uid}')" title="إضافة لعرض السعر" style="padding:6px 9px;font-size:0.8rem;">💰</button>
+           <button class="btn-sub" onclick="quickSendToExpiry('${p.uid}')" title="تاريخ الصلاحية">📅</button>
+           <button class="btn-sub" onclick="addItemToBarcodeOrder('${p.uid}')" title="طباعة الباركود">🏷️</button>
+         </div>
+       </div>
+     </div>`;
+   }).join('');
+
+   observeInventoryQRs();
+ }
     function openQrZoomModal(uid) {
       const p = allProducts.find(x => x.uid === uid);
       if (!p) return;
