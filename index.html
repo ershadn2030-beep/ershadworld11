@@ -3455,7 +3455,9 @@ if (type === 'changes') {
             'بواسطة': c.by || '-'
           }))
         };
-      }
+}
+      return { title: 'تقرير', rows: [] };
+    }
 
     function openReportPreview(type) {
       const data = getReportDataset(type);
