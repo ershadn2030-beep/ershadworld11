@@ -571,8 +571,9 @@
               <h4>7️⃣ الفروقات والتعديلات</h4>
               <button type="button" class="admin-export-btns" onclick="clearChangesReportList()" title="تفريغ السجل" style="border:none;background:rgba(239,68,68,0.14);color:#DC2626;padding:2px 6px;border-radius:6px;font-size:0.68rem;cursor:pointer;">🗑️</button>
             </div>
-            <select id="changesReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
-              <option value="ALL">الكل (جميع الفروقات)</option>
+<select id="changesReportFilter" style="width:100%;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:0.72rem;font-weight:700;">
+              <option value="LATEST">🆕 آخر تحديث فقط (الأحدث)</option>
+              <option value="ALL">📚 كل التعديلات السابقة</option>
               <option value="تعديل سعر">💰 تعديلات الأسعار</option>
               <option value="تعديل رقم صنف">🔢 تعديل أرقام الأصناف</option>
               <option value="صنف جديد">🆕 الأصناف الجديدة</option>
@@ -925,13 +926,15 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    function recordChangeEntries(entries) {
+function recordChangeEntries(entries, customBatchId = '') {
       if (!Array.isArray(entries) || !entries.length) return;
       const nowDate = new Date().toLocaleDateString('ar-SA');
       const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
       const actor = currentUser ? currentUser.name : 'المطور';
+      const batchId = customBatchId || ('b_' + Date.now());
       const stamped = entries.map((e, i) => ({
         id: 'chg_' + Date.now() + '_' + i,
+        batchId,
         type: e.type || 'تعديل بيانات',
         item_number: String(e.item_number || '-'),
         barcode: String(e.barcode || '-'),
@@ -946,9 +949,9 @@
       }));
       changesReportList = [...stamped, ...changesReportList].slice(0, 2000);
       safeSetStorage('ocare_changes_report', changesReportList);
+      safeSetStorage('ocare_last_change_batch', batchId);
       pushDataToFirebase('changesReportList', changesReportList);
     }
-
     function clearChangesReportList() {
       if (!currentUser || currentUser.role !== 'admin') return;
       if (!confirm('هل تريد مسح سجل الفروقات والتعديلات السابق؟')) return;
@@ -3418,14 +3421,24 @@
           })
         };
       }
-      if (type === 'changes') {
-        const fType = (document.getElementById('changesReportFilter') && document.getElementById('changesReportFilter').value) || 'ALL';
+if (type === 'changes') {
+        const fType = (document.getElementById('changesReportFilter') && document.getElementById('changesReportFilter').value) || 'LATEST';
+        const latestBatchId = (changesReportList[0] && changesReportList[0].batchId) || safeGetStorage('ocare_last_change_batch', '');
         const filtered = changesReportList.filter(c => {
+          if (fType === 'LATEST') {
+            if (latestBatchId && c.batchId) return c.batchId === latestBatchId;
+            return c.date === (changesReportList[0] && changesReportList[0].date);
+          }
           if (fType === 'ALL') return true;
           if (fType === 'OTHER') return !['تعديل سعر', 'تعديل رقم صنف', 'صنف جديد'].includes(c.type);
           return c.type === fType;
         });
-        const label = fType === 'ALL' ? 'تقرير الفروقات والتعديلات (الكل)' : `تقرير الفروقات - ${fType === 'OTHER' ? 'الفئات والباركود والأسماء' : fType}`;
+        const labelMap = {
+          LATEST: 'تقرير الفروقات (آخر تحديث فقط)',
+          ALL: 'تقرير الفروقات والتعديلات (الكل)',
+          OTHER: 'تقرير الفروقات - الفئات والباركود والأسماء'
+        };
+        const label = labelMap[fType] || `تقرير الفروقات - ${fType}`;
         return {
           title: label,
           rows: filtered.map(c => ({
@@ -3443,8 +3456,6 @@
           }))
         };
       }
-      return { title: 'تقرير', rows: [] };
-    }
 
     function openReportPreview(type) {
       const data = getReportDataset(type);
